@@ -233,6 +233,7 @@
     "typescript": "^5.9.3"
   },
   "scripts": {
+    "check": "pnpm run lint && pnpm test",
     "build": "node scripts/prepare.mjs",
     "typecheck": "tsc --noEmit",
     "typecheck:ci": "tsc -p tsconfig.ci.json --noEmit",
