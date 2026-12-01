@@ -33,13 +33,17 @@ Naming exception: the repo is `dsh-ticktick` but the npm package is scoped `@per
 
 Schema in `src/config.ts` (Schemastery, fail-loud bounds, explicit `resolveConfig`): `token` and `tokenFile` (default ''), `mcpUrl` (default `https://mcp.dida365.com`), `protectedTaskIds` (default []), `toolCallTimeoutMs` (default 30000), `tools.*` pins (default '' = discover). `cordis.patch.yml` comments document the same keys. The four live fields carry `.volatile()`, so the configuration page's Save is a path-addressed write the Host applies in place — no restart, for any of them; `toolCallTimeoutMs` and the pins stay plain and restart-applied. The five-language READMEs carry the user-facing table.
 
-## Build
+## Commands
 
 `typescript` + `tsdown` + `zod` are regular `dependencies` on purpose: pnpm does not install devDependencies of git-hosted packages, and the git channel's `prepare` must build with production dependencies alone. `scripts/prepare.mjs` is the single build entry (tsc declarations → `lib/types`, tsdown bundles → `lib/index.js` + `lib/typert.host.js` + `lib/client.js`), followed by `scripts/fix-dts.mjs` (`.ts` → `.js` declaration specifiers).
 
-## Checks
+## Gate
 
 `pnpm run typecheck && pnpm run typecheck:ci && pnpm test && pnpm run build && pnpm run verify:self-contained && pnpm run verify:artifacts && pnpm pack`. The plain `typecheck` resolves the local harness checkout's fresh type faces through tsconfig `paths`; `typecheck:ci` resolves the npm-published `0.1.7-rc.2` faces (no paths) and is what CI runs — keep both green.
+
+## Release
+
+Publishing is tag-driven: pushing `v<x.y.z>` runs `.github/workflows/release.yml`, which gates, publishes to npm with provenance, and cuts the GitHub Release from `CHANGELOG.md`; keep the changelog current.
 
 ## Docs
 
@@ -48,4 +52,4 @@ Schema in `src/config.ts` (Schemastery, fail-loud bounds, explicit `resolveConfi
 
 ## Peer versions
 
-Peer deps range `>=0.1.7-alpha.1 <0.2.0` (host and client faces). The former wide band (`>=0.1.2-rc.1`, which the family also narrowed from `>=0.1.0-rc.8` / `>=0.1.1-rc.2` on 2026-09-05 because npm's prerelease-tuple rules made a bare range resolve to a single prerelease) is **retired, not tightened**: `0.1.7-alpha.2` is the first release carrying the contract this build uses — `SettingsForms` + `ctx.settings.configure()` and `ctx.configForms` on the client (which replaced `installSection` / `SettingsScope`) and a Typert strict codec that accepts only `create()`. Every earlier line still ships `installSection`, so the old range advertised support the code can no longer provide. `@deepseek-ai/schemastery` is `^3.18.3` in both peer and dev ranges because `.volatile()` is called at runtime during schema construction and `3.18.2` has neither the method nor its type; `@deepseek-ai/cordis` stays `^4.0.2` in peers (its `Volatile` is a type-only import, and the `0.1.7-alpha.2` packages already require 4.0.3 themselves) while devDeps pin `^4.0.3`. `@types/node` tracks the `engines` floor (Node 22 line).
+Peer deps range `>=0.1.7-alpha.1 <0.2.0` (host and client faces). The former wide band (`>=0.1.2-rc.1`, which the family also narrowed from `>=0.1.0-rc.8` / `>=0.1.1-rc.2` on 2026-09-05 because npm's prerelease-tuple rules made a bare range resolve to a single prerelease) is **retired, not tightened**: `0.1.7-alpha.2` is the first release carrying the contract this build uses — `SettingsForms` + `ctx.settings.configure()` and `ctx.configForms` on the client (which replaced `installSection` / `SettingsScope`) and a Typert strict codec that accepts only `create()`. Every earlier line still ships `installSection`, so the old range advertised support the code can no longer provide. `@deepseek-ai/schemastery` is `^3.18.3` in both peer and dev ranges because `.volatile()` is called at runtime during schema construction and `3.18.2` has neither the method nor its type; `@deepseek-ai/cordis` stays `^4.0.2` in peers (its `Volatile` is a type-only import, and the `0.1.7-alpha.2` packages already require 4.0.3 themselves) while devDeps pin `^4.0.3`. `@types/node` tracks the `engines` floor (Node 22 series).
