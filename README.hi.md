@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-dida-hero-en-dark.webp">
-  <img src="docs/assets/dsh-dida-hero-en-light.webp" width="100%" alt="dsh-dida बैनर: सत्र-हेडर की TickTick क्रिया कार्य पैनल खोलती है (सूची फ़िल्टर, अपूर्ण/पूर्ण दृश्य, खोज, तिथि सहित त्वरित जोड़, नियत-तिथि और सूची चिप, हटाना), साथ में ग्यारह ticktick_* टूल और mcp.dida365.com तक tools/call">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-hero-en-light.webp" width="100%" alt="dsh-dida बैनर: सत्र-हेडर की TickTick क्रिया कार्य पैनल खोलती है (सूची फ़िल्टर, अपूर्ण/पूर्ण दृश्य, खोज, तिथि सहित त्वरित जोड़, नियत-तिथि और सूची चिप, हटाना), साथ में ग्यारह ticktick_* टूल और mcp.dida365.com तक tools/call">
 </picture>
 
 # dsh-dida
@@ -42,11 +42,11 @@ dsh plugin --profile <name> add dsh-dida
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-dida-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-dida-flow-v5-light.svg" width="100%" alt="dsh-dida संरचना: सत्र-हेडर पैनल, ग्यारह टूल और profile पंक्ति लिखने वाला कॉन्फ़िगरेशन कार्ड TicktickService के तीन गेटों (संरक्षित id, प्रति-अनुरोध टोकन रिज़ॉल्व, लेज़ी क्लाइंट बूटस्ट्रैप) में मिलते हैं; एक ही तार mcp.dida365.com और आपके क्लाउड खाते तक जाता है, साथ में setDue का डिटूर रिंग और 401 रीसेट लूप">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-flow-v5-light.svg" width="100%" alt="dsh-dida संरचना: सत्र-हेडर पैनल, ग्यारह टूल और profile पंक्ति लिखने वाला कॉन्फ़िगरेशन कार्ड TicktickService के तीन गेटों (संरक्षित id, प्रति-अनुरोध टोकन रिज़ॉल्व, लेज़ी क्लाइंट बूटस्ट्रैप) में मिलते हैं; एक ही तार mcp.dida365.com और आपके क्लाउड खाते तक जाता है, साथ में setDue का डिटूर रिंग और 401 रीसेट लूप">
 </picture>
 
-![dsh-dida का असली टर्मिनल रन](docs/assets/dsh-dida-demo.gif)
+![dsh-dida का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 

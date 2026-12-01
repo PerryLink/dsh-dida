@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-dida-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-dida-hero-zh-light.webp" width="100%" alt="dsh-dida 横幅：会话头部动作「滴答清单」打开的待办面板（全部清单筛选、未完成/已完成、搜索、快加日期、截止与清单 chip、删除），右侧是 11 个 ticktick_* 工具与 tools/call 到 mcp.dida365.com 的线框">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-hero-zh-light.webp" width="100%" alt="dsh-dida 横幅：会话头部动作「滴答清单」打开的待办面板（全部清单筛选、未完成/已完成、搜索、快加日期、截止与清单 chip、删除），右侧是 11 个 ticktick_* 工具与 tools/call 到 mcp.dida365.com 的线框">
 </picture>
 
 # dsh-dida
@@ -37,7 +37,7 @@ dsh plugin --profile <name> add dsh-dida
 
 ## 它是什么
 
-![dsh-dida 真实终端运行](docs/assets/dsh-dida-demo.gif)
+![dsh-dida 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 
@@ -46,8 +46,8 @@ dsh plugin --profile <name> add dsh-dida
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-dida-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-dida-flow-v5-light.svg" width="100%" alt="dsh-dida 结构图：会话头部面板、11 个工具与写 profile 行的配置卡汇入 TicktickService 的三道闸（受保护 id、每请求解析令牌、惰性引导客户端），单条线经 MCP client 到 mcp.dida365.com 与云端账号；setDue 的绕行回环与 401 重置回环分别挂在服务与线路上">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-flow-v5-light.svg" width="100%" alt="dsh-dida 结构图：会话头部面板、11 个工具与写 profile 行的配置卡汇入 TicktickService 的三道闸（受保护 id、每请求解析令牌、惰性引导客户端），单条线经 MCP client 到 mcp.dida365.com 与云端账号；setDue 的绕行回环与 401 重置回环分别挂在服务与线路上">
 </picture>
 
 </div>

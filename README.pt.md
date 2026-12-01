@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-dida-hero-en-dark.webp">
-  <img src="docs/assets/dsh-dida-hero-en-light.webp" width="100%" alt="Banner do dsh-dida: a ação TickTick na cabeceira da sessão abre o painel de tarefas (filtro por lista, visões pendentes/concluídas, busca, adição rápida com data, chips de vencimento e de lista, exclusão), ao lado das onze ferramentas ticktick_* e da chamada tools/call para mcp.dida365.com">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-hero-en-light.webp" width="100%" alt="Banner do dsh-dida: a ação TickTick na cabeceira da sessão abre o painel de tarefas (filtro por lista, visões pendentes/concluídas, busca, adição rápida com data, chips de vencimento e de lista, exclusão), ao lado das onze ferramentas ticktick_* e da chamada tools/call para mcp.dida365.com">
 </picture>
 
 # dsh-dida
@@ -42,11 +42,11 @@ O `dsh-dida` traz o TickTick / Dida365 para o DeepSeek Harness: a cabeceira da s
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-dida-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-dida-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-dida: o painel da cabeceira, as onze ferramentas e o cartão de configuração que grava a linha de perfil convergem nas três portas do TicktickService (ids protegidos, resolução do token por requisição, inicialização preguiçosa do cliente); um único fio chega a mcp.dida365.com e à sua conta na nuvem, com o anel de desvio do setDue e o laço de reinício por 401">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-dida: o painel da cabeceira, as onze ferramentas e o cartão de configuração que grava a linha de perfil convergem nas três portas do TicktickService (ids protegidos, resolução do token por requisição, inicialização preguiçosa do cliente); um único fio chega a mcp.dida365.com e à sua conta na nuvem, com o anel de desvio do setDue e o laço de reinício por 401">
 </picture>
 
-![dsh-dida: execução real de terminal](docs/assets/dsh-dida-demo.gif)
+![dsh-dida: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-demo.gif)
 
 *Repetição animada de uma execução real registrada neste repositório.*
 

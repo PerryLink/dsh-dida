@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-dida-hero-en-dark.webp">
-  <img src="docs/assets/dsh-dida-hero-en-light.webp" width="100%" alt="dsh-dida banner: the TickTick action in the session header opens the task panel (list filter, undone/completed views, search, quick add with a date, due and list chips, delete), beside the eleven ticktick_* tools and the tools/call wire to mcp.dida365.com">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-hero-en-light.webp" width="100%" alt="dsh-dida banner: the TickTick action in the session header opens the task panel (list filter, undone/completed views, search, quick add with a date, due and list chips, delete), beside the eleven ticktick_* tools and the tools/call wire to mcp.dida365.com">
 </picture>
 
 # dsh-dida
@@ -42,8 +42,8 @@ dsh plugin --profile <name> add dsh-dida
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-dida-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-dida-flow-v5-light.svg" width="100%" alt="dsh-dida structure: the session-header panel, the eleven tools and the config card that writes the profile row fan into TicktickService's three gates (protected ids, per-request token resolve, lazy client bootstrap); one wire runs to mcp.dida365.com and your cloud account, with the setDue detour ring and the 401 reset loop attached">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-flow-v5-light.svg" width="100%" alt="dsh-dida structure: the session-header panel, the eleven tools and the config card that writes the profile row fan into TicktickService's three gates (protected ids, per-request token resolve, lazy client bootstrap); one wire runs to mcp.dida365.com and your cloud account, with the setDue detour ring and the 401 reset loop attached">
 </picture>
 
 </div>
@@ -152,7 +152,7 @@ agent tools ─── ctx.tools (ticktick_*) ──▶ the same service
 
 ### Examples
 
-![dsh-dida: real terminal run](docs/assets/dsh-dida-demo.gif)
+![dsh-dida: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 
