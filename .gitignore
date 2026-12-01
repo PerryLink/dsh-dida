@@ -3,3 +3,4 @@ lib/
 *.tgz
 .dsh/
 coverage/
+.tmp/
