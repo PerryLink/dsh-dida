@@ -3,7 +3,7 @@ packages:
 allowBuilds:
   esbuild: true
 minimumReleaseAgeExclude:
-  - '@deepseek-ai/* || 0.2.3-alpha.4'
+  - '@deepseek-ai/*'
 verifyDepsBeforeRun: false
 # Pin the transitive @deepseek-ai/dsh-* graph to the line this build targets.
 #
