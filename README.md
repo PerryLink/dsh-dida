@@ -212,6 +212,8 @@ Error: task t-guarded is protected
 2. 三种令牌来源任选其一（优先级从高到低）：TickTick 配置页的 secret 字段、`DIDA365_TOKEN` 环境变量、令牌文件（默认 `$DSH_HOME/.ticktick-token`，一行）。
 3. 用配置卡上的**测试连接**按钮验证令牌，**清除凭据**按钮一键抹除。
 
+令牌文件由用户自己创建和写入：插件只读该文件，不创建、不写入、也不修改其权限。类 Unix 系统上建议 `chmod 600` 收紧权限，Windows 上用 `icacls` 限制继承。默认路径是 `$DSH_HOME/.ticktick-token`。
+
 最常用键：
 
 | 键 | 默认值 | 含义 |
@@ -334,7 +336,7 @@ profile patch 覆盖示例：
 
 | 维度 | 状态 |
 |---|---|
-| Harness | DeepSeek Harness **dsh-v0.2.3-alpha.1**（GitHub tag）。npm 依赖线钉在 `@deepseek-ai/dsh` **0.2.3-alpha.1**（peers `>=0.1.2-rc.1 <0.2.3 \|\| >=0.1.5-alpha.1 <0.2.3 \|\| >=0.1.6-0 <0.2.3 \|\| >=0.1.7-0 <0.2.3 \|\| >=0.2.3-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0`）。已对照 dsh-v0.2.3-alpha.1 checkout 核验（完整门禁链 + profile 安装冒烟）。 |
+| Harness | DeepSeek Harness **dsh-v0.2.3-alpha.4**（GitHub tag）。npm 依赖线钉在 `@deepseek-ai/dsh` **0.2.3-alpha.4**（peers `>=0.1.2-rc.1 <0.2.3 \|\| >=0.1.5-alpha.1 <0.2.3 \|\| >=0.1.6-0 <0.2.3 \|\| >=0.1.7-0 <0.2.3 \|\| >=0.2.3-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0`）。已对照 dsh-v0.2.3-alpha.4 checkout 核验（完整门禁链 + profile 安装冒烟）。 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | 平台 | 任何 DSH 可运行处；任务面板需要 Web 客户端（`dsh web`） |
 | 模型 | 支持工具调用的文本模型即可；无需额外模型能力 |

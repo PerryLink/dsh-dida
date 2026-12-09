@@ -12,10 +12,14 @@ import { defineTool } from '@deepseek-ai/dsh-tools'
 import type { TicktickService } from './service.ts'
 import type { TicktickTaskWire } from './wire.ts'
 
-/** Task wire projection shared by the add/tasks tools. */
+/**
+ * Task wire projection shared by the add/tasks tools. Every row carries the
+ * task id because it is the handle `ticktick_complete` / `ticktick_delete` /
+ * `ticktick_due` / `ticktick_reorder` need for an existing task (issue #12).
+ */
 function taskWire(task: TicktickTaskWire): string {
   const due = task.dueDate === null ? 'no due date' : task.dueDate
-  return `${task.title} [${task.projectId ?? '?'}] due ${due}`
+  return `id=${task.id} ${task.title} [${task.projectId ?? '?'}] due ${due}`
 }
 
 /** Value schema of one task wire row. */
