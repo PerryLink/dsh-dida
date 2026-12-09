@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.4] - 2026-12-09
+
+### Fixed
+
+- **Task text now carries the task id (issue #12).** `ticktick_tasks`, `ticktick_search`, `ticktick_completed` and the `ticktick_add` echo rendered `${title} [${projectId}] due ${due}` with no id, so an agent could read a task but could not address it with `ticktick_complete`, `ticktick_delete`, `ticktick_due` or `ticktick_reorder` — those tools require the id. Every row now starts with `id=<task id>` and keeps the project id. `tests/tools.spec.ts` parses the id out of the rendered list and feeds it to the complete/delete tools. The old repository closed #12 as not_planned four seconds before archiving, without a fix; this release carries the fix in the successor.
+
+### Changed
+
+- **0.2.4 is also the npm release of 0.2.3.** 0.2.3 was tagged and released on GitHub on 2026-12-05 (DSH 0.2.3-alpha.4 compatibility) but never reached npm: the manual `release` workflow (`workflow_dispatch` on a `v*` tag) was not run for that tag, and the last successful publish was v0.2.1 on 2026-11-22. npm `latest` therefore stayed at 0.2.1; 0.2.4 publishes the 0.2.3 docs/locale/package changes together with the #12 fix.
+- `dsh.dshWorkshop.compatibility.dshVersions` (both the nested and the top-level copy) now lists `0.2.3-alpha.4`; the README compatibility table is aligned with the alpha.4 verification stamp in all five editions.
+- All five READMEs now state the token-file boundary: the file is user-created and user-written (`$DSH_HOME/.ticktick-token` by default), the plugin only reads it and never changes its permissions, and `chmod 600` is recommended on POSIX (Windows: tighten the ACL with `icacls`).
+
 ## [0.1.22] - 2026-10-23
 
 ### Fixed

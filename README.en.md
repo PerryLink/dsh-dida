@@ -212,6 +212,8 @@ How to get a token:
 2. Pick one of three token sources (priority order): the TickTick configuration page's secret field, the `DIDA365_TOKEN` environment variable, or a token file (default `$DSH_HOME/.ticktick-token`, one line).
 3. Use the card's **Test connection** button to verify the token and **Clear credentials** to wipe it.
 
+The token file is created and written by you: the plugin only reads it and never creates it, writes it, or changes its permissions. On POSIX systems, `chmod 600` is recommended; on Windows, tighten the ACL with `icacls`. The default path is `$DSH_HOME/.ticktick-token`.
+
 Most-used keys:
 
 | Key | Default | Meaning |
@@ -334,7 +336,7 @@ So it does not contend with built-in tools or other plugins for names, routes, o
 
 | Surface | Status |
 |---|---|
-| Harness | DeepSeek Harness **dsh-v0.2.3-alpha.1** (GitHub tag). npm dependency line pinned to `@deepseek-ai/dsh` **0.2.3-alpha.1** (peers `>=0.1.2-rc.1 <0.2.3 \|\| >=0.1.5-alpha.1 <0.2.3 \|\| >=0.1.6-0 <0.2.3 \|\| >=0.1.7-0 <0.2.3 \|\| >=0.2.3-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0`). Verified against the dsh-v0.2.3-alpha.1 checkout (full gate chain + profile install smoke). |
+| Harness | DeepSeek Harness **dsh-v0.2.3-alpha.4** (GitHub tag). npm dependency line pinned to `@deepseek-ai/dsh` **0.2.3-alpha.4** (peers `>=0.1.2-rc.1 <0.2.3 \|\| >=0.1.5-alpha.1 <0.2.3 \|\| >=0.1.6-0 <0.2.3 \|\| >=0.1.7-0 <0.2.3 \|\| >=0.2.3-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0`). Verified against the dsh-v0.2.3-alpha.4 checkout (full gate chain + profile install smoke). |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Platforms | Anywhere DSH runs; the task panel needs a web client (`dsh web`) |
 | Model | Any text model with tool calling; no extra model capability required |
