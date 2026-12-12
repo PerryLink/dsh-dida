@@ -11,7 +11,7 @@
 
 面向 DeepSeek Harness 的滴答清单（TickTick / Dida365）任务桥：会话头部任务面板、11 个 `ticktick_*` 工具、插件页配置卡与类型化 Remote 服务，全部走官方滴答 MCP 端点。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-alpha.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
