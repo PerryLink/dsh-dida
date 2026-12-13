@@ -337,7 +337,7 @@ So it does not contend with built-in tools or other plugins for names, routes, o
 
 | Surface | Status |
 |---|---|
-| Harness | DeepSeek Harness **dsh-v0.2.3-alpha.4** (GitHub tag). npm dependency line pinned to `@deepseek-ai/dsh` **0.2.3-alpha.4** (peers `>=0.1.2-rc.1 <0.2.3 \|\| >=0.1.5-alpha.1 <0.2.3 \|\| >=0.1.6-0 <0.2.3 \|\| >=0.1.7-0 <0.2.3 \|\| >=0.2.3-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0`). Verified against the dsh-v0.2.3-alpha.4 checkout (full gate chain + profile install smoke). |
+| Harness | DeepSeek Harness **dsh-v0.3.0-rc.1** (GitHub tag). npm dependency line pinned to `@deepseek-ai/dsh` **0.3.0-rc.1** (peers `>=0.1.2-rc.1 <0.2.3 \|\| >=0.1.5-alpha.1 <0.2.3 \|\| >=0.1.6-0 <0.2.3 \|\| >=0.1.7-0 <0.2.3 \|\| >=0.2.3-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0`). Verified against the dsh-v0.3.0-rc.1 checkout on 2026-12-12 (full gate chain + profile install smoke). |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Platforms | Anywhere DSH runs; the task panel needs a web client (`dsh web`) |
 | Model | Any text model with tool calling; no extra model capability required |

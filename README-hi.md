@@ -341,7 +341,7 @@ Error: task t-guarded is protected
 
 | सतह | स्थिति |
 |---|---|
-| Harness | DeepSeek Harness **dsh-v0.2.3-alpha.4** (GitHub tag)। npm डिपेंडेंसी लाइन `@deepseek-ai/dsh` **0.2.3-alpha.4** पर पिन (peers `>=0.1.2-rc.1 <0.2.3 \|\| >=0.1.5-alpha.1 <0.2.3 \|\| >=0.1.6-0 <0.2.3 \|\| >=0.1.7-0 <0.2.3 \|\| >=0.2.3-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0`)। dsh-v0.2.3-alpha.4 checkout के विरुद्ध सत्यापित (पूर्ण gate chain + profile install smoke)। |
+| Harness | DeepSeek Harness **dsh-v0.3.0-rc.1** (GitHub tag)। npm डिपेंडेंसी लाइन `@deepseek-ai/dsh` **0.3.0-rc.1** पर पिन (peers `>=0.1.2-rc.1 <0.2.3 \|\| >=0.1.5-alpha.1 <0.2.3 \|\| >=0.1.6-0 <0.2.3 \|\| >=0.1.7-0 <0.2.3 \|\| >=0.2.3-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0`)। dsh-v0.3.0-rc.1 checkout के विरुद्ध 2026-12-12 को सत्यापित (पूर्ण gate chain + profile install smoke)। |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | प्लेटफ़ॉर्म | जहाँ DSH चले; टास्क पैनल के लिए वेब क्लाइंट (`dsh web`) चाहिए |
 | मॉडल | tool calling वाला कोई भी टेक्स्ट मॉडल; कोई अतिरिक्त क्षमता आवश्यक नहीं |

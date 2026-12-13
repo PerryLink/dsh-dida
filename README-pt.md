@@ -341,7 +341,7 @@ Por isso ele não disputa nomes, rotas ou estado global com ferramentas embutida
 
 | Superfície | Estado |
 |---|---|
-| Harness | DeepSeek Harness **dsh-v0.2.3-alpha.4** (tag do GitHub). Linha npm fixada em `@deepseek-ai/dsh` **0.2.3-alpha.4** (peers `>=0.1.2-rc.1 <0.2.3 \|\| >=0.1.5-alpha.1 <0.2.3 \|\| >=0.1.6-0 <0.2.3 \|\| >=0.1.7-0 <0.2.3 \|\| >=0.2.3-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0`). Verificado contra o checkout dsh-v0.2.3-alpha.4 (cadeia completa de gates + smoke de instalação de perfil). |
+| Harness | DeepSeek Harness **dsh-v0.3.0-rc.1** (tag do GitHub). Linha npm fixada em `@deepseek-ai/dsh` **0.3.0-rc.1** (peers `>=0.1.2-rc.1 <0.2.3 \|\| >=0.1.5-alpha.1 <0.2.3 \|\| >=0.1.6-0 <0.2.3 \|\| >=0.1.7-0 <0.2.3 \|\| >=0.2.3-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0`). Verificado contra o checkout dsh-v0.3.0-rc.1 em 2026-12-12 (cadeia completa de gates + smoke de instalação de perfil). |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | Onde o DSH rodar; o painel de tarefas precisa de um cliente web (`dsh web`) |
 | Modelo | Qualquer modelo de texto com tool calling; nenhuma capacidade extra necessária |

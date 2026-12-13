@@ -93,6 +93,10 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Fixed
+
+- Docs: refresh the verified-host row in all five READMEs to `dsh-v0.3.0-rc.1` (2026-12-12) and update the stated host pin and checkout to `0.3.0-rc.1`. No code/API change.
+
 ## [0.2.9] - 2026-12-13
 
 ### Changed

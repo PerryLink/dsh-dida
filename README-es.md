@@ -341,7 +341,7 @@ Por eso no compite con herramientas incluidas ni con otros plugins por nombres, 
 
 | Superficie | Estado |
 |---|---|
-| Harness | DeepSeek Harness **dsh-v0.2.3-alpha.4** (tag de GitHub). Línea npm fijada en `@deepseek-ai/dsh` **0.2.3-alpha.4** (peers `>=0.1.2-rc.1 <0.2.3 \|\| >=0.1.5-alpha.1 <0.2.3 \|\| >=0.1.6-0 <0.2.3 \|\| >=0.1.7-0 <0.2.3 \|\| >=0.2.3-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0`). Verificado contra el checkout dsh-v0.2.3-alpha.4 (cadena completa de gates + smoke de instalación de perfil). |
+| Harness | DeepSeek Harness **dsh-v0.3.0-rc.1** (tag de GitHub). Línea npm fijada en `@deepseek-ai/dsh` **0.3.0-rc.1** (peers `>=0.1.2-rc.1 <0.2.3 \|\| >=0.1.5-alpha.1 <0.2.3 \|\| >=0.1.6-0 <0.2.3 \|\| >=0.1.7-0 <0.2.3 \|\| >=0.2.3-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0`). Verificado contra el checkout dsh-v0.3.0-rc.1 el 2026-12-12 (cadena completa de gates + smoke de instalación de perfil). |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | Donde corra DSH; el panel de tareas necesita un cliente web (`dsh web`) |
 | Modelo | Cualquier modelo de texto con tool calling; no requiere capacidades extra |
