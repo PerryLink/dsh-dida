@@ -325,7 +325,7 @@ profile patch 覆盖示例：
 
 - **工具名全部带前缀。** 11 个工具都是 `ticktick_*`，不占用任何内置工具或其他插件的裸名。
 - **只注册一个 Remote 命名空间。** 服务键是 `ticktick`；只有同样自称 `ticktick` 的插件才会撞键。
-- **客户端只占两个具名槽位条目。** 会话头部 action `ticktick`（order 11）与插件行配置页 `@perrylink/dsh-ticktick#ticktick`；配置页只在对应行存在时出现，不注册其他 slot。
+- **客户端只占两个具名槽位条目。** 会话头部 action `ticktick`（order 11）与插件行配置页 `dsh-dida#ticktick`；配置页只在对应行存在时出现，不注册其他 slot。
 - **不注册 `webServer` 前缀**，不改原型、不改写 `process.env`、不替换全局 fetch dispatcher。
 - **patch 只 insert 自己那一行。** `cordis.patch.yml` 不覆写内置行的 `config`，按 id 覆盖时需自行重述整行键。
 - **自带最小 MCP 客户端。** `src/mcp.ts` 不采用 `@deepseek-ai/dsh-mcp-client` 的连接监管形态——后者会注册 `mcp__<server>__<tool>` 工具并替换掉这 11 个精选工具名；本插件保留自己的 transport 与可测绕行。

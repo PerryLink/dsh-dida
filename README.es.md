@@ -329,7 +329,7 @@ Comprobado contra el código y la declaración del bundle de este repositorio, `
 
 - **Todos los nombres de herramienta llevan prefijo.** Las once herramientas son `ticktick_*`; no ocupa ningún nombre desnudo de una herramienta incluida ni de otro plugin.
 - **Un solo namespace Remote.** La clave de servicio es `ticktick`; solo un plugin que reclamara el mismo namespace `ticktick` podría colisionar.
-- **Dos slots de cliente con nombre.** La acción de cabecera de sesión `ticktick` (order 11) y la página de configuración `@perrylink/dsh-ticktick#ticktick`; la página solo aparece cuando existe su fila y no se registra ningún otro slot.
+- **Dos slots de cliente con nombre.** La acción de cabecera de sesión `ticktick` (order 11) y la página de configuración `dsh-dida#ticktick`; la página solo aparece cuando existe su fila y no se registra ningún otro slot.
 - **Sin prefijo `webServer`**, sin parchear prototipos, sin reescribir `process.env` y sin reemplazar el dispatcher global de fetch.
 - **El patch solo inserta su propia fila.** `cordis.patch.yml` nunca sobrescribe el `config` de una fila incluida; una sobrescritura por id debe repetir la fila entera.
 - **Conserva su propio cliente MCP mínimo.** `src/mcp.ts` no adopta la forma de supervisor de `@deepseek-ai/dsh-mcp-client` — ese paquete registra herramientas `mcp__<server>__<tool>` y reemplazaría los once nombres seleccionados; este plugin mantiene su transporte y sus contorneos medidos.

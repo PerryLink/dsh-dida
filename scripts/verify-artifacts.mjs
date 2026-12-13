@@ -39,9 +39,13 @@ if (offenders.length > 0) {
 }
 
 const client = readFileSync(join(repo, 'lib/client.js'), 'utf8')
+// The registration id is the boot graph row id, which is the package name;
+// derive it from package.json so a rename can never leave a stale banner here.
+const pkg = JSON.parse(readFileSync(join(repo, 'package.json'), 'utf8'))
+const banner = `window.__ModuleLoader__.load({ id: ${JSON.stringify(pkg.name)}, factory: (require) => {`
 // The formatter may reflow the banner; compare on whitespace-normalized text.
-if (!client.replace(/\s+/g, ' ').includes('window.__ModuleLoader__.load({ id: "@perrylink/dsh-ticktick", factory: (require) => {')) {
-  console.error('verify-artifacts: client bundle missing the ModuleLoader banner with the plugin id')
+if (!client.replace(/\s+/g, ' ').includes(banner)) {
+  console.error(`verify-artifacts: client bundle missing the ModuleLoader banner with the package name "${pkg.name}"`)
   process.exit(1)
 }
 console.log(`verify-artifacts: ${required.length} outputs present, no .ts residue, banner intact (${statSync(lib).isDirectory() ? 'lib tree' : 'lib'})`)

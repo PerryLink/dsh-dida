@@ -1,6 +1,6 @@
 {
   "name": "dsh-dida",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "description": "TickTick (Dida365) task bridge for DeepSeek Harness: a Session-header task panel (list filter, quick add, complete, delete, due dates, drag reorder) over the official TickTick MCP endpoint, a Ticktick Remote service, curated agent tools, and a plugin settings card.",
   "repository": {
     "type": "git",
@@ -248,7 +248,8 @@
     "prepack": "node scripts/prepare.mjs",
     "prepare": "node scripts/prepare.mjs",
     "verify:self-contained": "node scripts/verify-self-contained.mjs",
-    "verify:artifacts": "node scripts/verify-artifacts.mjs"
+    "verify:bundle-id": "node scripts/check-bundle-id.mjs",
+    "verify:artifacts": "node scripts/verify-artifacts.mjs && node scripts/check-bundle-id.mjs"
   },
   "license": "Apache-2.0",
   "funding": {

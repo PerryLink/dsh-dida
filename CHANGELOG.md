@@ -76,6 +76,10 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Fixed
+
+- 修复 client bundle 注册 id 与包名不一致，面板可挂载：`lib/client.js` 的 `__ModuleLoader__.load({ id })` 仍写着旧包名 `@perrylink/dsh-ticktick`，而宿主按 boot graph 行 id（即 npm 包名 `dsh-dida`）认领 bundle，加载时抛 `loaded without registering "dsh-dida"`，于是会话头部的滴答面板在 0.2.2 与 0.3.0 线上都从未挂载。`tsdown.config.ts` 的 `PLUGIN_ID` 改回包名；`verify-artifacts` 的期望 banner 改从 `package.json#name` 推导，并新增离线断言 `check-bundle-id`（执行 bundle 捕获 `load()` 的 id 再与包名比对），随 `pnpm run verify:artifacts` 在 CI 运行。
+
 ## [0.2.6] - 2026-12-12
 
 - Compatibility: verify against DeepSeek Harness 0.3.0-rc.1 and refresh the five-language README verification stamps; declared ranges are aligned to 0.3.0-rc.1 (engines.dsh/peers only gain >=0.3.0-0 <0.4.0-0 where the previous range did not already admit it).

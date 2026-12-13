@@ -325,7 +325,7 @@ Checked against this repository's source and bundle declaration, `dsh-dida` keep
 
 - **Every tool name is prefixed.** All eleven tools are `ticktick_*`; no bare name owned by a shipped tool or another plugin is registered.
 - **One Remote namespace only.** The service key is `ticktick`; only a plugin claiming the same `ticktick` namespace could collide with it.
-- **Two named client slots.** The Session-header action `ticktick` (order 11) and the Plugins-row configuration page `@perrylink/dsh-ticktick#ticktick`; the page only appears when its row exists, and no other slot is registered.
+- **Two named client slots.** The Session-header action `ticktick` (order 11) and the Plugins-row configuration page `dsh-dida#ticktick`; the page only appears when its row exists, and no other slot is registered.
 - **No `webServer` prefix**, no prototype patching, no `process.env` rewrites, and no replacement of the global fetch dispatcher.
 - **The patch only inserts its own row.** `cordis.patch.yml` never overrides a built-in row's `config`; an id-targeted override must restate the whole row.
 - **It keeps its own minimal MCP client.** `src/mcp.ts` does not adopt the `@deepseek-ai/dsh-mcp-client` supervisor shape — that package registers `mcp__<server>__<tool>` tools and would replace the eleven curated names; this plugin keeps its own transport and its measured detours.

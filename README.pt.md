@@ -329,7 +329,7 @@ Conferido contra o código e a declaração do bundle deste repositório, o `dsh
 
 - **Todo nome de ferramenta tem prefixo.** As onze ferramentas são `ticktick_*`; nenhum nome puro de uma ferramenta embutida ou de outro plugin é ocupado.
 - **Um único namespace Remote.** A chave de serviço é `ticktick`; só um plugin que reivindicasse o mesmo namespace `ticktick` poderia colidir.
-- **Dois slots de cliente nomeados.** A ação de cabeceira da sessão `ticktick` (order 11) e a página de configuração `@perrylink/dsh-ticktick#ticktick`; a página só aparece quando a linha existe e nenhum outro slot é registrado.
+- **Dois slots de cliente nomeados.** A ação de cabeceira da sessão `ticktick` (order 11) e a página de configuração `dsh-dida#ticktick`; a página só aparece quando a linha existe e nenhum outro slot é registrado.
 - **Sem prefixo `webServer`**, sem patch de protótipos, sem reescrever `process.env` e sem substituir o dispatcher global de fetch.
 - **O patch só insere a própria linha.** O `cordis.patch.yml` nunca sobrescreve o `config` de uma linha embutida; uma sobrescrita por id precisa repetir a linha inteira.
 - **Ele mantém seu próprio cliente MCP mínimo.** O `src/mcp.ts` não adota a forma de supervisor do `@deepseek-ai/dsh-mcp-client` — esse pacote registra ferramentas `mcp__<server>__<tool>` e substituiria os onze nomes selecionados; este plugin mantém o próprio transporte e os contornos medidos.
