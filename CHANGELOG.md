@@ -76,6 +76,12 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.2.9] - 2026-12-13
+
+### Changed
+
+- Image assets are now labelled as **Illustrative mockup** (frames rendered from real command output, not screenshots): README captions/alt text were corrected, and `capture.json`/`screenshots.json` record the illustrative flag. No code/API change.
+
 ## [0.2.8] - 2026-12-13
 
 ### Changed
