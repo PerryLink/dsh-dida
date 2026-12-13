@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-hero-en-light.webp" width="100%" alt="dsh-dida बैनर: सत्र-हेडर की TickTick क्रिया कार्य पैनल खोलती है (सूची फ़िल्टर, अपूर्ण/पूर्ण दृश्य, खोज, तिथि सहित त्वरित जोड़, नियत-तिथि और सूची चिप, हटाना), साथ में ग्यारह ticktick_* टूल और mcp.dida365.com तक tools/call">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-hero-real.png" width="100%" alt="DSH Web UI का वास्तविक स्क्रीनशॉट: dsh-dida प्लगइन Plugins पेज पर इंस्टॉल और सक्षम (Installed plugins सूची, Dida पंक्ति)">
 </picture>
+
+*DSH Web UI का वास्तविक स्क्रीनशॉट: dsh-dida Plugins पेज पर इंस्टॉल और सक्षम (1440×900, dsh-v0.3.0-rc.1, 2026-12-13 को कैप्चर)।*
 
 # dsh-dida
 
@@ -52,7 +53,7 @@ dsh plugin --profile <name> add dsh-dida
 
 ![dsh-dida का इलस्ट्रेटिव टर्मिनल-आउटपुट रेंडर](https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-demo.gif)
 
-*इलस्ट्रेटिव मॉकअप: इस रिपॉज़िटरी में असली कमांड आउटपुट से रेंडर किए गए एनिमेटेड फ़्रेम (स्क्रीनशॉट नहीं)।*
+*इलस्ट्रेटिव मॉकअप: इस रिपॉज़िटरी में असली कमांड आउटपुट से रेंडर किए गए एनिमेटेड फ़्रेम (स्क्रीनशॉट नहीं); ऊपर का hero PNG DSH Web UI का वास्तविक स्क्रीनशॉट है।*
 
 </div>
 
@@ -367,7 +368,7 @@ pnpm run check:readmes                             # पाँच-भाषा R
 pnpm pack                                          # प्रकाशित tarball
 ```
 
-build आउटपुट `lib/` में है: `lib/index.js`, `lib/typert.host.js`, `lib/client.js` और `lib/types/`। README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (hero के लिए Pillow, संरचना चित्र के लिए हाथ से लिखा SVG) से प्रोग्रामेटिक रूप में बनती हैं और सुरक्षित रूप से दोबारा चलाई जा सकती हैं: `python scripts/gen-readme-assets.py` `docs/assets/dsh-dida-hero-{zh,en}-{light,dark}.webp` और `docs/assets/dsh-dida-flow-v5-{light,dark}.svg` लिखता है (hero स्थानीयकृत, संरचना चित्र केवल कमांड टोकन, पाँचों भाषाओं में साझा)।
+build आउटपुट `lib/` में है: `lib/index.js`, `lib/typert.host.js`, `lib/client.js` और `lib/types/`। hero बैनर `docs/assets/dsh-dida-hero-real.png` DSH Web UI का वास्तविक 1440×900 स्क्रीनशॉट है (dsh-v0.3.0-rc.1), जिसका कैप्चर कमांड और सिलेक्टर [`capture.json`](capture.json) में दर्ज है; संरचना चित्र अब भी [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से प्रोग्रामेटिक रूप में बनता है (हाथ से लिखा SVG, केवल कमांड टोकन, पाँचों भाषाओं में साझा)। `python scripts/gen-readme-assets.py` अब भी `docs/assets/dsh-dida-hero-{zh,en}-{light,dark}.webp` और `docs/assets/dsh-dida-flow-v5-{light,dark}.svg` लिखता है; पुराने सिंथेटिक hero WebP `docs/assets/` में बने रहते हैं और अब संदर्भित नहीं होते।
 
 ### लाइव एंडपॉइंट के विरुद्ध सत्यापन
 

@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-hero-en-light.webp" width="100%" alt="dsh-dida banner: the TickTick action in the session header opens the task panel (list filter, undone/completed views, search, quick add with a date, due and list chips, delete), beside the eleven ticktick_* tools and the tools/call wire to mcp.dida365.com">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-hero-real.png" width="100%" alt="Real screenshot of the DSH Web UI: the dsh-dida plugin installed and enabled on the Plugins page (Installed plugins list, Dida row)">
 </picture>
+
+*Real screenshot of the DSH Web UI: dsh-dida installed and enabled on the Plugins page (1440×900, dsh-v0.3.0-rc.1, captured 2026-12-13).*
 
 # dsh-dida
 
@@ -154,7 +155,7 @@ agent tools ─── ctx.tools (ticktick_*) ──▶ the same service
 
 ![dsh-dida: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-demo.gif)
 
-*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot); the hero PNG above is a real screenshot of the DSH Web UI.*
 
 These are the plugin's real entry points; install once, then call one.
 
@@ -363,7 +364,7 @@ pnpm run check:readmes                             # five-language README consis
 pnpm pack                                          # the published tarball
 ```
 
-Build output lives in `lib/`: `lib/index.js`, `lib/typert.host.js`, `lib/client.js`, and `lib/types/`. The README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow for the hero, hand-written SVG for the structure figure) and are safe to re-run: `python scripts/gen-readme-assets.py` writes `docs/assets/dsh-dida-hero-{zh,en}-{light,dark}.webp` and `docs/assets/dsh-dida-flow-v5-{light,dark}.svg` (localized hero, token-only structure figure shared by all five languages).
+Build output lives in `lib/`: `lib/index.js`, `lib/typert.host.js`, `lib/client.js`, and `lib/types/`. The hero banner `docs/assets/dsh-dida-hero-real.png` is a real 1440×900 screenshot of the DSH Web UI on dsh-v0.3.0-rc.1, with its capture command and selector recorded in [`capture.json`](capture.json); the structure figure is still generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (hand-written SVG, token-only, shared by all five languages). `python scripts/gen-readme-assets.py` still writes `docs/assets/dsh-dida-hero-{zh,en}-{light,dark}.webp` and `docs/assets/dsh-dida-flow-v5-{light,dark}.svg`; the older synthetic hero WebPs stay in `docs/assets/` and are no longer referenced.
 
 ### Verify against the live endpoint
 

@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-hero-zh-light.webp" width="100%" alt="dsh-dida 横幅：会话头部动作「滴答清单」打开的待办面板（全部清单筛选、未完成/已完成、搜索、快加日期、截止与清单 chip、删除），右侧是 11 个 ticktick_* 工具与 tools/call 到 mcp.dida365.com 的线框">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-hero-real.png" width="100%" alt="DSH Web UI 真实截图：dsh-dida 已安装并在「插件」页启用（Installed plugins 列表中的 Dida 一行）">
 </picture>
+
+*DSH Web UI 真实截图：dsh-dida 已在插件页安装并启用（1440×900，dsh-v0.3.0-rc.1，采集于 2026-12-13）。*
 
 # dsh-dida
 
@@ -39,7 +40,7 @@ dsh plugin --profile <name> add dsh-dida
 
 ![dsh-dida 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-demo.gif)
 
-*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图；上方 hero PNG 为 DSH Web UI 真实截图。*
 
 `dsh-dida` 把滴答清单（TickTick / Dida365）接进 DeepSeek Harness：会话头部多出一个 `ticktick` 面板，可以按清单过滤、快速添加、勾选完成、确认删除、设置/清除截止日期、拖拽排序；没配令牌时还能在面板里一步粘贴保存。模型侧拿到 11 个 `ticktick_*` 工具，能查清单、加任务、改期、搜索、批量添加；插件页上还有一张配置卡。所有读写都走官方滴答 MCP 端点，落到你的滴答云端账号，手机/桌面/网页版同步可见——插件自己不建本地任务库。
 
@@ -363,7 +364,7 @@ pnpm run check:readmes                             # 五语 README 一致性
 pnpm pack                                          # 发布 tarball
 ```
 
-构建产物在 `lib/`：`lib/index.js`、`lib/typert.host.js`、`lib/client.js` 与 `lib/types/`。配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Pillow 画 hero，手写 SVG 画结构图），可重复执行：`python scripts/gen-readme-assets.py` 写出 `docs/assets/dsh-dida-hero-{zh,en}-{light,dark}.webp` 与 `docs/assets/dsh-dida-flow-v5-{light,dark}.svg`（hero 按语言本地化，结构图只有命令 token，五语共用）。
+构建产物在 `lib/`：`lib/index.js`、`lib/typert.host.js`、`lib/client.js` 与 `lib/types/`。hero 横幅 `docs/assets/dsh-dida-hero-real.png` 是 DSH Web UI 的真实截图（1440×900，dsh-v0.3.0-rc.1），采集命令与选择器记录在 [`capture.json`](capture.json)；结构图仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（手写 SVG，只有命令 token，五语共用）。`python scripts/gen-readme-assets.py` 仍会写出 `docs/assets/dsh-dida-hero-{zh,en}-{light,dark}.webp` 与 `docs/assets/dsh-dida-flow-v5-{light,dark}.svg`；旧的合成 hero WebP 保留在 `docs/assets/` 中不删，但 README 已不再引用。
 
 ### 对真实端点复验
 

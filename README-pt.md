@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-hero-en-light.webp" width="100%" alt="Banner do dsh-dida: a ação TickTick na cabeceira da sessão abre o painel de tarefas (filtro por lista, visões pendentes/concluídas, busca, adição rápida com data, chips de vencimento e de lista, exclusão), ao lado das onze ferramentas ticktick_* e da chamada tools/call para mcp.dida365.com">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-hero-real.png" width="100%" alt="Captura de tela real da DSH Web UI: o plugin dsh-dida instalado e habilitado na página Plugins (lista de plugins instalados, linha Dida)">
 </picture>
+
+*Captura de tela real da DSH Web UI: dsh-dida instalado e habilitado na página Plugins (1440×900, dsh-v0.3.0-rc.1, capturada em 2026-12-13).*
 
 # dsh-dida
 
@@ -52,7 +53,7 @@ O `dsh-dida` traz o TickTick / Dida365 para o DeepSeek Harness: a cabeceira da s
 
 ![dsh-dida: mockup ilustrativo (saída real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-demo.gif)
 
-*Mockup ilustrativo: quadros animados renderizados a partir da saída real do comando neste repositório (não é uma captura de tela).*
+*Mockup ilustrativo: quadros animados renderizados a partir da saída real do comando neste repositório (não é uma captura de tela); o PNG do banner acima é uma captura de tela real da DSH Web UI.*
 
 </div>
 
@@ -367,7 +368,7 @@ pnpm run check:readmes                             # consistência dos README em
 pnpm pack                                          # o tarball publicado
 ```
 
-A saída de build vive em `lib/`: `lib/index.js`, `lib/typert.host.js`, `lib/client.js` e `lib/types/`. As imagens do README são geradas programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow para o banner, SVG escrito à mão para o diagrama) e podem ser reexecutadas sem risco: `python scripts/gen-readme-assets.py` escreve `docs/assets/dsh-dida-hero-{zh,en}-{light,dark}.webp` e `docs/assets/dsh-dida-flow-v5-{light,dark}.svg` (banner localizado, diagrama só com tokens compartilhado pelos cinco idiomas).
+A saída de build vive em `lib/`: `lib/index.js`, `lib/typert.host.js`, `lib/client.js` e `lib/types/`. O banner `docs/assets/dsh-dida-hero-real.png` é uma captura de tela real da DSH Web UI (1440×900, dsh-v0.3.0-rc.1), com o comando de captura e o seletor registrados em [`capture.json`](capture.json); o diagrama continua sendo gerado programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (SVG escrito à mão, só com tokens, compartilhado pelos cinco idiomas). `python scripts/gen-readme-assets.py` continua escrevendo `docs/assets/dsh-dida-hero-{zh,en}-{light,dark}.webp` e `docs/assets/dsh-dida-flow-v5-{light,dark}.svg`; os banners sintéticos antigos permanecem em `docs/assets/` e não são mais referenciados.
 
 ### Verificar contra o endpoint real
 

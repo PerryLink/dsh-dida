@@ -1,16 +1,70 @@
 [
   {
-    "path": "docs/assets/dsh-ticktick-hero.png",
+    "path": "docs/assets/dsh-dida-hero-real.png",
     "kind": "hero",
-    "alt": "dsh-ticktick terminal output",
-    "caption": "Illustrative mockup: rendered from dsh-ticktick test run; 51 tests passed.",
+    "alt": "Real screenshot of the DSH Web UI: the dsh-dida plugin installed and enabled under Installed plugins on the Plugins page",
+    "caption": "Real screenshot of the DSH Web UI: dsh-dida installed and enabled on the Plugins page (1440×900, dsh-v0.3.0-rc.1, captured 2026-12-13).",
+    "real": true,
+    "illustrative": false,
+    "capturedAt": "2026-12-13",
+    "dshVersion": "dsh-v0.3.0-rc.1",
+    "viewport": "1440x900",
+    "sha256": "067fab6c89d43bafd9808e084019013e62267940dcd6fb5fbe38c303df8813ce",
+    "command": "DSH_HOME=<isolated profile> dsh plugin --profile web add <repo> && DSH_HOME=<isolated profile> dsh web --no-open --port 3121",
+    "selector": "[data-plugin-package=\"dsh-dida\"]",
+    "notes": "The session-header task panel mounts on this host line (button.tkt-button is rendered in the session header) but the dsh-v0.3.0-rc.1 header clips the popup (overflow: clip on the title cluster), and the Plugins Configure page throws 'form?.getSnapshot is not a function' against the 0.3.0 host form API. The hero therefore shows the reproducible Plugins-page surface; capture.json records the evidence for both blocked surfaces."
+  },
+  {
+    "path": "docs/assets/dsh-dida-demo.gif",
+    "kind": "demo",
+    "alt": "Animated dsh-dida terminal session",
+    "caption": "Illustrative mockup: The same run, assembled line by line.",
+    "real": false,
     "illustrative": true
   },
   {
-    "path": "docs/assets/dsh-ticktick-demo.gif",
-    "kind": "demo",
-    "alt": "Animated dsh-ticktick terminal session",
-    "caption": "Illustrative mockup: The same run, assembled line by line.",
-    "illustrative": true
+    "path": "docs/assets/dsh-dida-hero-zh-light.webp",
+    "kind": "hero",
+    "alt": "Archived synthetic dsh-dida banner (zh, light)",
+    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
+    "real": false,
+    "illustrative": true,
+    "retired": true
+  },
+  {
+    "path": "docs/assets/dsh-dida-hero-zh-dark.webp",
+    "kind": "hero",
+    "alt": "Archived synthetic dsh-dida banner (zh, dark)",
+    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
+    "real": false,
+    "illustrative": true,
+    "retired": true
+  },
+  {
+    "path": "docs/assets/dsh-dida-hero-en-light.webp",
+    "kind": "hero",
+    "alt": "Archived synthetic dsh-dida banner (en, light)",
+    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
+    "real": false,
+    "illustrative": true,
+    "retired": true
+  },
+  {
+    "path": "docs/assets/dsh-dida-hero-en-dark.webp",
+    "kind": "hero",
+    "alt": "Archived synthetic dsh-dida banner (en, dark)",
+    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
+    "real": false,
+    "illustrative": true,
+    "retired": true
+  },
+  {
+    "path": "docs/assets/dsh-ticktick-hero.png",
+    "kind": "hero",
+    "alt": "Archived synthetic dsh-ticktick hero",
+    "caption": "Superseded synthetic hero from before the rename, kept for history.",
+    "real": false,
+    "illustrative": true,
+    "retired": true
   }
 ]

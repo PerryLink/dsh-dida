@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.10] - 2026-12-13
+
+### Changed
+
+- **The README hero is now a real DSH Web UI screenshot.** `docs/assets/dsh-dida-hero-real.png` is a 1440×900 framebuffer capture of the Plugins page on `dsh-v0.3.0-rc.1` (2026-12-13) with the Dida plugin installed and enabled; all five READMEs reference it and label it as a real screenshot instead of the synthetic banner. The old synthetic hero WebPs stay in `docs/assets/` but are no longer referenced. `screenshots.json` and `capture.json` now record `real: true`, the capture command, the Playwright selector, and the two host-side limitations observed while capturing: the session-header popup mounts but is clipped by the 0.3.0-rc.1 title cluster, and the Plugins Configure page throws `form?.getSnapshot is not a function` against the 0.3.0 host form API. No code/API change.
+
 ## [0.2.4] - 2026-12-09
 
 ### Fixed

@@ -1,18 +1,52 @@
 {
   "schema": "dsh-capture/v1",
-  "repository": "dsh-ticktick",
-  "storyboard": [
-    "$ pnpm test"
-  ],
-  "commands": [
-    "pnpm test"
-  ],
-  "renderer": "plugins/_archive/growth/2026-10-17/asset-tools/render.mjs",
-  "size": {
-    "hero": "1280x720",
-    "gif": "960x540",
-    "gifSeconds": 4
+  "repository": "dsh-dida",
+  "real": true,
+  "capturedAt": "2026-12-13",
+  "dshVersion": "dsh-v0.3.0-rc.1",
+  "environment": {
+    "hostCheckout": "/home/yy/deepseek-harness (read-only; CLI run through node --import tsx/esm apps/cli/src/bin.ts)",
+    "dshHome": "isolated mktemp profile under /tmp (not the user's DSH_HOME)",
+    "profile": "web",
+    "install": "dsh plugin --profile web add /mnt/d/Projects/dsh/plugins/dsh-dida",
+    "server": "dsh web --no-open --port 3121",
+    "browser": "Playwright Chromium 149 headless, viewport 1440x900, --no-sandbox",
+    "network": "no model credentials configured; capture never sends a prompt"
   },
-  "illustrative": true,
-  "illustrativeNote": "Images are illustrative mockups rendered from real command output, not screenshots."
+  "commands": [
+    "DSH_HOME=<isolated> dsh plugin --profile web add /mnt/d/Projects/dsh/plugins/dsh-dida",
+    "DSH_HOME=<isolated> dsh web --no-open --port 3121",
+    "playwright: goto <token URL> -> Plugins -> Installed plugins -> Dida card -> screenshot"
+  ],
+  "artifacts": [
+    {
+      "path": "docs/assets/dsh-dida-hero-real.png",
+      "kind": "hero",
+      "surface": "Plugins page -> Installed plugins -> Dida card",
+      "size": "1440x900",
+      "bytes": 138397,
+      "sha256": "067fab6c89d43bafd9808e084019013e62267940dcd6fb5fbe38c303df8813ce",
+      "selector": "[data-plugin-package=\"dsh-dida\"]",
+      "assertions": [
+        "the Plugins page renders the real DSH Web UI sidebar (New Session / Plugins / Automation tasks / More)",
+        "the Installed plugins section lists the Dida card with the TickTick (Dida365) task bridge description",
+        "the Dida row enable switch is on (aria-checked=true)"
+      ]
+    }
+  ],
+  "blockedSurfaces": [
+    {
+      "surface": "conversation.session.header.actions panel (the task panel)",
+      "status": "mounts but is clipped by the host",
+      "evidence": "In a real session the header renders button.tkt-button, and clicking it mounts div.tkt-panel with text 'All lists / Undone / Completed / No token yet — paste it here / Save token / Add / No tasks'. The popup's bounding box is inside the viewport (x=357.75, y=41.5, 342x276) but its ancestor _75gFXW_titleCluster computes overflow: clip, so the popup is not visible in the rendered screenshot.",
+      "selector": ".tkt-panel"
+    },
+    {
+      "surface": "Plugins page -> Dida row -> Configure (plugins.row.config page)",
+      "status": "crashes while rendering",
+      "evidence": "Row detail page [data-plugin-row-detail=\"dsh-dida#ticktick\"] renders an empty [data-slot-error=\"plugins.row.config\"]; the browser console reports 'TypeError: form?.getSnapshot is not a function'. The 0.3.0 host supplies a ConfigPageForm of shape { state, mutate }, while the shipped client bundle calls the older getSnapshot/subscribe form face.",
+      "selector": "[data-plugin-row-detail=\"dsh-dida#ticktick\"]"
+    }
+  ],
+  "notes": "Screenshots are real framebuffer captures of the running DSH Web UI (no mockup rendering, no DOM/CSS overrides). Because the client panel and configuration page cannot be shown on this host line, the hero records the reproducible Plugins-page install surface; the blocked surfaces and their exact console errors are recorded above rather than worked around."
 }
