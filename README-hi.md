@@ -1,10 +1,10 @@
 <div align="center">
 
 <picture>
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-hero-real.png" width="100%" alt="DSH Web UI का वास्तविक स्क्रीनशॉट: dsh-dida प्लगइन Plugins पेज पर इंस्टॉल और सक्षम (Installed plugins सूची, Dida पंक्ति)">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-hero-real.png" width="100%" alt="DSH Web UI का वास्तविक स्क्रीनशॉट: वास्तविक सत्र हेडर पर खुला dsh-dida का TickTick टास्क पैनल">
 </picture>
 
-*DSH Web UI का वास्तविक स्क्रीनशॉट: dsh-dida Plugins पेज पर इंस्टॉल और सक्षम (1440×900, dsh-v0.3.0-rc.1, 2026-12-13 को कैप्चर)।*
+*DSH Web UI का वास्तविक स्क्रीनशॉट: वास्तविक सत्र में खुला dsh-dida का TickTick टास्क पैनल (1440×900, dsh-v0.3.0-rc.1, 2026-12-13 को कैप्चर)।*
 
 # dsh-dida
 
@@ -368,7 +368,7 @@ pnpm run check:readmes                             # पाँच-भाषा R
 pnpm pack                                          # प्रकाशित tarball
 ```
 
-build आउटपुट `lib/` में है: `lib/index.js`, `lib/typert.host.js`, `lib/client.js` और `lib/types/`। hero बैनर `docs/assets/dsh-dida-hero-real.png` DSH Web UI का वास्तविक 1440×900 स्क्रीनशॉट है (dsh-v0.3.0-rc.1), जिसका कैप्चर कमांड और सिलेक्टर [`capture.json`](capture.json) में दर्ज है; संरचना चित्र अब भी [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से प्रोग्रामेटिक रूप में बनता है (हाथ से लिखा SVG, केवल कमांड टोकन, पाँचों भाषाओं में साझा)। `python scripts/gen-readme-assets.py` अब भी `docs/assets/dsh-dida-hero-{zh,en}-{light,dark}.webp` और `docs/assets/dsh-dida-flow-v5-{light,dark}.svg` लिखता है; पुराने सिंथेटिक hero WebP `docs/assets/` में बने रहते हैं और अब संदर्भित नहीं होते।
+build आउटपुट `lib/` में है: `lib/index.js`, `lib/typert.host.js`, `lib/client.js` और `lib/types/`। hero बैनर `docs/assets/dsh-dida-hero-real.png` DSH Web UI का वास्तविक 1440×900 स्क्रीनशॉट है (dsh-v0.3.0-rc.1), जिसमें वास्तविक सत्र हेडर पर खुला TickTick टास्क पैनल दिखता है (कॉन्फ़िगरेशन पेज का कैप्चर साथ में `docs/assets/dsh-dida-config-real.png` है), जिसका कैप्चर कमांड और सिलेक्टर [`capture.json`](capture.json) में दर्ज है; संरचना चित्र अब भी [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से प्रोग्रामेटिक रूप में बनता है (हाथ से लिखा SVG, केवल कमांड टोकन, पाँचों भाषाओं में साझा)। `python scripts/gen-readme-assets.py` अब भी `docs/assets/dsh-dida-hero-{zh,en}-{light,dark}.webp` और `docs/assets/dsh-dida-flow-v5-{light,dark}.svg` लिखता है; पुराने सिंथेटिक hero WebP `docs/assets/` में बने रहते हैं और अब संदर्भित नहीं होते।
 
 ### लाइव एंडपॉइंट के विरुद्ध सत्यापन
 

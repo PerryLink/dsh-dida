@@ -1,10 +1,10 @@
 <div align="center">
 
 <picture>
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-hero-real.png" width="100%" alt="Real screenshot of the DSH Web UI: the dsh-dida plugin installed and enabled on the Plugins page (Installed plugins list, Dida row)">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-hero-real.png" width="100%" alt="Real screenshot of the DSH Web UI: the dsh-dida TickTick task panel open over a real session header">
 </picture>
 
-*Real screenshot of the DSH Web UI: dsh-dida installed and enabled on the Plugins page (1440×900, dsh-v0.3.0-rc.1, captured 2026-12-13).*
+*Real screenshot of the DSH Web UI: the dsh-dida TickTick task panel open in a real session (1440×900, dsh-v0.3.0-rc.1, captured 2026-12-13).*
 
 # dsh-dida
 
@@ -364,7 +364,7 @@ pnpm run check:readmes                             # five-language README consis
 pnpm pack                                          # the published tarball
 ```
 
-Build output lives in `lib/`: `lib/index.js`, `lib/typert.host.js`, `lib/client.js`, and `lib/types/`. The hero banner `docs/assets/dsh-dida-hero-real.png` is a real 1440×900 screenshot of the DSH Web UI on dsh-v0.3.0-rc.1, with its capture command and selector recorded in [`capture.json`](capture.json); the structure figure is still generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (hand-written SVG, token-only, shared by all five languages). `python scripts/gen-readme-assets.py` still writes `docs/assets/dsh-dida-hero-{zh,en}-{light,dark}.webp` and `docs/assets/dsh-dida-flow-v5-{light,dark}.svg`; the older synthetic hero WebPs stay in `docs/assets/` and are no longer referenced.
+Build output lives in `lib/`: `lib/index.js`, `lib/typert.host.js`, `lib/client.js`, and `lib/types/`. The hero banner `docs/assets/dsh-dida-hero-real.png` is a real 1440×900 screenshot of the DSH Web UI on dsh-v0.3.0-rc.1, showing the TickTick task panel open over a real session header (the configuration page capture is stored beside it as `docs/assets/dsh-dida-config-real.png`), with its capture command and selector recorded in [`capture.json`](capture.json); the structure figure is still generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (hand-written SVG, token-only, shared by all five languages). `python scripts/gen-readme-assets.py` still writes `docs/assets/dsh-dida-hero-{zh,en}-{light,dark}.webp` and `docs/assets/dsh-dida-flow-v5-{light,dark}.svg`; the older synthetic hero WebPs stay in `docs/assets/` and are no longer referenced.
 
 ### Verify against the live endpoint
 

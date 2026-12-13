@@ -6,47 +6,52 @@
   "dshVersion": "dsh-v0.3.0-rc.1",
   "environment": {
     "hostCheckout": "/home/yy/deepseek-harness (read-only; CLI run through node --import tsx/esm apps/cli/src/bin.ts)",
-    "dshHome": "isolated mktemp profile under /tmp (not the user's DSH_HOME)",
+    "dshHome": "fresh isolated mktemp profile per capture under /tmp (not the user's DSH_HOME)",
     "profile": "web",
     "install": "dsh plugin --profile web add /mnt/d/Projects/dsh/plugins/dsh-dida",
-    "server": "dsh web --no-open --port 3121",
-    "browser": "Playwright Chromium 149 headless, viewport 1440x900, --no-sandbox",
-    "network": "no model credentials configured; capture never sends a prompt"
+    "server": "dsh web --no-open --port 3124",
+    "browser": "Playwright Chromium 149 headless, viewport 1440x900, deviceScaleFactor 1, --no-sandbox",
+    "network": "no model credentials configured; capture never sends a prompt successfully"
   },
   "commands": [
     "DSH_HOME=<isolated> dsh plugin --profile web add /mnt/d/Projects/dsh/plugins/dsh-dida",
-    "DSH_HOME=<isolated> dsh web --no-open --port 3121",
-    "playwright: goto <token URL> -> Plugins -> Installed plugins -> Dida card -> screenshot"
+    "DSH_HOME=<isolated> dsh web --no-open --port 3124",
+    "playwright: goto <token URL> -> Plugins -> Dida card -> Configure -> screenshot (configuration page)",
+    "playwright: New Session -> workspace -> composer message -> header button.tkt-button click -> screenshot (task panel)"
   ],
   "artifacts": [
     {
       "path": "docs/assets/dsh-dida-hero-real.png",
       "kind": "hero",
-      "surface": "Plugins page -> Installed plugins -> Dida card",
+      "surface": "real session -> Session-header TickTick action -> task panel",
       "size": "1440x900",
-      "bytes": 138397,
-      "sha256": "067fab6c89d43bafd9808e084019013e62267940dcd6fb5fbe38c303df8813ce",
-      "selector": "[data-plugin-package=\"dsh-dida\"]",
+      "bytes": 87877,
+      "sha256": "9ed92ea1c64f04cabddee1c423db86b0c23fa01e720dbeccfa68fc9e385bb713",
+      "selector": "div.tkt-panel",
       "assertions": [
-        "the Plugins page renders the real DSH Web UI sidebar (New Session / Plugins / Automation tasks / More)",
-        "the Installed plugins section lists the Dida card with the TickTick (Dida365) task bridge description",
-        "the Dida row enable switch is on (aria-checked=true)"
+        "button.tkt-button is rendered in the real session header",
+        "clicking it mounts div.tkt-panel as a direct child of document.body (insideAnchor=false), position: fixed, bounding box 358,42 342x276 fully inside the 1440x900 viewport",
+        "no ancestor between the panel and <body> has a non-visible overflow (the 0.3.0 title cluster's overflow: clip is no longer on the panel's ancestor chain)",
+        "panel content is the live widget: All lists / Undone / Completed / search / token hint / Add / No tasks",
+        "no console errors and no page errors were raised"
+      ]
+    },
+    {
+      "path": "docs/assets/dsh-dida-config-real.png",
+      "kind": "detail",
+      "surface": "Plugins page -> Dida package -> Configure (plugins.row.config page)",
+      "size": "1440x900",
+      "bytes": 77319,
+      "sha256": "efe242e4fd666b75c4af18a6fd565f30994ad6a834a39f964baa14e00ecd2253",
+      "selector": "[data-plugin-row-detail=\"dsh-dida#ticktick\"] [data-plugin-config]",
+      "assertions": [
+        "the row detail page renders with no [data-slot-error=\"plugins.row.config\"] child (the 0.2.10 capture recorded an empty error slot there)",
+        "the card renders its five form controls (secret token, token file path, endpoint preset, endpoint URL, protected task ids) with labels from the plugin locale",
+        "the endpoint URL is seeded from the Host-accepted value https://mcp.dida365.com, proving the { state, mutate } ConfigPageForm snapshot is read",
+        "the page exposes Save / Test connection / Clear credentials controls"
       ]
     }
   ],
-  "blockedSurfaces": [
-    {
-      "surface": "conversation.session.header.actions panel (the task panel)",
-      "status": "mounts but is clipped by the host",
-      "evidence": "In a real session the header renders button.tkt-button, and clicking it mounts div.tkt-panel with text 'All lists / Undone / Completed / No token yet — paste it here / Save token / Add / No tasks'. The popup's bounding box is inside the viewport (x=357.75, y=41.5, 342x276) but its ancestor _75gFXW_titleCluster computes overflow: clip, so the popup is not visible in the rendered screenshot.",
-      "selector": ".tkt-panel"
-    },
-    {
-      "surface": "Plugins page -> Dida row -> Configure (plugins.row.config page)",
-      "status": "crashes while rendering",
-      "evidence": "Row detail page [data-plugin-row-detail=\"dsh-dida#ticktick\"] renders an empty [data-slot-error=\"plugins.row.config\"]; the browser console reports 'TypeError: form?.getSnapshot is not a function'. The 0.3.0 host supplies a ConfigPageForm of shape { state, mutate }, while the shipped client bundle calls the older getSnapshot/subscribe form face.",
-      "selector": "[data-plugin-row-detail=\"dsh-dida#ticktick\"]"
-    }
-  ],
-  "notes": "Screenshots are real framebuffer captures of the running DSH Web UI (no mockup rendering, no DOM/CSS overrides). Because the client panel and configuration page cannot be shown on this host line, the hero records the reproducible Plugins-page install surface; the blocked surfaces and their exact console errors are recorded above rather than worked around."
+  "blockedSurfaces": [],
+  "notes": "Both previously blocked surfaces are captured on a real DSH Web UI session (no mockup rendering, no DOM/CSS overrides). The two defects were fixed in the plugin, not worked around in the host: the configuration page now consumes the 0.3.0 { state, mutate } ConfigPageForm (and still accepts the legacy getSnapshot/subscribe form), and the task panel portals into <body> with fixed viewport coordinates so the host's title-cluster overflow: clip cannot crop it. The capture profile has no TickTick credential configured, so the panel shows its one-step token setup instead of tasks; the plugin's credential-gated behavior is unchanged."
 }

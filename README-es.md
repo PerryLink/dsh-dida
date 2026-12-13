@@ -1,10 +1,10 @@
 <div align="center">
 
 <picture>
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-hero-real.png" width="100%" alt="Captura de pantalla real de la DSH Web UI: el plugin dsh-dida instalado y habilitado en la página Plugins (lista de plugins instalados, fila Dida)">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-hero-real.png" width="100%" alt="Captura de pantalla real de la DSH Web UI: el panel de tareas TickTick de dsh-dida abierto sobre la cabecera de una sesión real">
 </picture>
 
-*Captura de pantalla real de la DSH Web UI: dsh-dida instalado y habilitado en la página Plugins (1440×900, dsh-v0.3.0-rc.1, capturada el 2026-12-13).*
+*Captura de pantalla real de la DSH Web UI: el panel de tareas TickTick de dsh-dida abierto en una sesión real (1440×900, dsh-v0.3.0-rc.1, capturada el 2026-12-13).*
 
 # dsh-dida
 
@@ -368,7 +368,7 @@ pnpm run check:readmes                             # consistencia de los README 
 pnpm pack                                          # el tarball publicado
 ```
 
-La salida de build vive en `lib/`: `lib/index.js`, `lib/typert.host.js`, `lib/client.js` y `lib/types/`. El banner `docs/assets/dsh-dida-hero-real.png` es una captura de pantalla real de la DSH Web UI (1440×900, dsh-v0.3.0-rc.1), con su comando de captura y su selector registrados en [`capture.json`](capture.json); el diagrama sigue generándose programáticamente con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (SVG escrito a mano, solo con tokens, compartido por los cinco idiomas). `python scripts/gen-readme-assets.py` sigue escribiendo `docs/assets/dsh-dida-hero-{zh,en}-{light,dark}.webp` y `docs/assets/dsh-dida-flow-v5-{light,dark}.svg`; los banners sintéticos antiguos permanecen en `docs/assets/` y ya no se referencian.
+La salida de build vive en `lib/`: `lib/index.js`, `lib/typert.host.js`, `lib/client.js` y `lib/types/`. El banner `docs/assets/dsh-dida-hero-real.png` es una captura de pantalla real de la DSH Web UI (1440×900, dsh-v0.3.0-rc.1), mostrando el panel de tareas TickTick abierto sobre la cabecera de una sesión real (la captura de la página de configuración se guarda al lado como `docs/assets/dsh-dida-config-real.png`), con su comando de captura y su selector registrados en [`capture.json`](capture.json); el diagrama sigue generándose programáticamente con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (SVG escrito a mano, solo con tokens, compartido por los cinco idiomas). `python scripts/gen-readme-assets.py` sigue escribiendo `docs/assets/dsh-dida-hero-{zh,en}-{light,dark}.webp` y `docs/assets/dsh-dida-flow-v5-{light,dark}.svg`; los banners sintéticos antiguos permanecen en `docs/assets/` y ya no se referencian.
 
 ### Verificar contra el endpoint real
 

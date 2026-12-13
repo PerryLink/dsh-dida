@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.2.11] - 2026-12-13
+
+### Fixed
+
+- **The configuration page renders on DeepSeek Harness 0.3.0-rc.1.** The host replaced the `plugins.row.config` render prop's value: the page owner now hands over a `ConfigPageForm` of shape `{ state, mutate }` (a plain accepted-value snapshot plus the write queue), while the plugin still called the pre-0.3 live form's `form?.getSnapshot()` / `form.subscribe()`. The page threw `TypeError: form?.getSnapshot is not a function`, the slot rendered an empty `[data-slot-error="plugins.row.config"]`, and the whole Dida row page was unusable. `src/client/config-form.ts` now declares both host lines and the card normalizes over them (`formSnapshot`/`formSubscribe`); the legacy live form still subscribes and re-seeds, and the 0.3.0 form reads its snapshot during render. The stored-token label on the 0.3.0 line asks the Host's `ticktick/status` read (the page snapshot carries no secret ledger). Regression: `tests/settings-card.spec.tsx` renders both form shapes, seeds the accepted values, and asserts the single path-addressed `mutate` save.
+- **The task panel is no longer clipped by the host's session header.** On 0.3.0 the title cluster computes `overflow: clip`, so the popup mounted under `button.tkt-button` with a correct bounding box but was painted nowhere (the earlier real-capture noted this as a blocked surface). The panel now portals into `<body>` as a fixed-positioned popover placed from the trigger's viewport rect, with height capped to the remaining viewport; outside-pointer, Escape, scroll, and resize dismiss it, and a click on the trigger still toggles instead of being eaten by outside-dismiss. The anchor no longer contains `.tkt-panel`, so no ancestor's clipping can crop it. Regression: `tests/panel-portal.spec.tsx` pins the portal parent, the fixed placement, and every dismissal path.
+
+### Changed
+
+- **Both real screenshots are re-captured after the fixes.** `docs/assets/dsh-dida-hero-real.png` now shows the TickTick task panel open over a real session header, and the new `docs/assets/dsh-dida-config-real.png` shows the Plugins Configure page with its five form controls; all five READMEs, `screenshots.json`, and `capture.json` describe the real surfaces (1440×900, `dsh-v0.3.0-rc.1`, 2026-12-13), and `capture.json#blockedSurfaces` is empty again.
+
 ## [0.2.10] - 2026-12-13
 
 ### Changed

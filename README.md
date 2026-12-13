@@ -1,10 +1,10 @@
 <div align="center">
 
 <picture>
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-hero-real.png" width="100%" alt="DSH Web UI 真实截图：dsh-dida 已安装并在「插件」页启用（Installed plugins 列表中的 Dida 一行）">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dida/main/docs/assets/dsh-dida-hero-real.png" width="100%" alt="DSH Web UI 真实截图：dsh-dida 的 TickTick 任务面板在真实会话头部打开（面板经 portal 挂载，不再被宿主标题裁剪）">
 </picture>
 
-*DSH Web UI 真实截图：dsh-dida 已在插件页安装并启用（1440×900，dsh-v0.3.0-rc.1，采集于 2026-12-13）。*
+*DSH Web UI 真实截图：dsh-dida 的 TickTick 任务面板在真实会话中打开（1440×900，dsh-v0.3.0-rc.1，采集于 2026-12-13）。*
 
 # dsh-dida
 
@@ -364,7 +364,7 @@ pnpm run check:readmes                             # 五语 README 一致性
 pnpm pack                                          # 发布 tarball
 ```
 
-构建产物在 `lib/`：`lib/index.js`、`lib/typert.host.js`、`lib/client.js` 与 `lib/types/`。hero 横幅 `docs/assets/dsh-dida-hero-real.png` 是 DSH Web UI 的真实截图（1440×900，dsh-v0.3.0-rc.1），采集命令与选择器记录在 [`capture.json`](capture.json)；结构图仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（手写 SVG，只有命令 token，五语共用）。`python scripts/gen-readme-assets.py` 仍会写出 `docs/assets/dsh-dida-hero-{zh,en}-{light,dark}.webp` 与 `docs/assets/dsh-dida-flow-v5-{light,dark}.svg`；旧的合成 hero WebP 保留在 `docs/assets/` 中不删，但 README 已不再引用。
+构建产物在 `lib/`：`lib/index.js`、`lib/typert.host.js`、`lib/client.js` 与 `lib/types/`。hero 横幅 `docs/assets/dsh-dida-hero-real.png` 是 DSH Web UI 的真实截图（1440×900，dsh-v0.3.0-rc.1），拍的是真实会话头部打开的 TickTick 任务面板，配置页真实截图另存为 `docs/assets/dsh-dida-config-real.png`；采集命令与选择器记录在 [`capture.json`](capture.json)；结构图仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（手写 SVG，只有命令 token，五语共用）。`python scripts/gen-readme-assets.py` 仍会写出 `docs/assets/dsh-dida-hero-{zh,en}-{light,dark}.webp` 与 `docs/assets/dsh-dida-flow-v5-{light,dark}.svg`；旧的合成 hero WebP 保留在 `docs/assets/` 中不删，但 README 已不再引用。
 
 ### 对真实端点复验
 

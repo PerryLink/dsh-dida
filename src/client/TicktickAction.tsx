@@ -12,6 +12,7 @@
 
 import { createElement as h, Fragment, useEffect, useRef, useState } from 'react'
 import type { ChangeEvent, DragEvent, ReactElement } from 'react'
+import { createPortal } from 'react-dom'
 import type { TicktickApi } from './api.ts'
 import type { TicktickTaskWire } from '../wire.ts'
 import { formatDue } from './dates.ts'
@@ -62,6 +63,8 @@ export function TicktickAction(props: TicktickActionInjected): ReactElement {
   const [draggingId, setDraggingId] = useState<string | null>(null)
   const [status, setStatus] = useState<{ configured: boolean, connected: boolean } | null>(null)
   const [tokenInput, setTokenInput] = useState('')
+  const [placement, setPlacement] = useState<{ top: number, right: number, maxHeight: number } | null>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
 
   const searching = searchQuery.trim() !== ''
@@ -131,15 +134,60 @@ export function TicktickAction(props: TicktickActionInjected): ReactElement {
     if (!open) return
     void load()
     void refreshStatus()
-    const onPointerDown = (event: MouseEvent): void => {
-      if (panelRef.current !== null && event.target instanceof Node && !panelRef.current.contains(event.target)) {
-        setOpen(false)
-      }
-    }
-    document.addEventListener('mousedown', onPointerDown)
-    return () => document.removeEventListener('mousedown', onPointerDown)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- user actions reload explicitly.
   }, [open])
+
+  useEffect(() => {
+    if (!open) return undefined
+    // The panel is a portal into <body>: the host's session header clips its
+    // title cluster (`overflow: clip`), so a popup nested inside the header's
+    // action anchor is laid out correctly but never painted. Outside-dismiss
+    // therefore has to treat both the trigger and the portal as "inside".
+    const onPointerDown = (event: MouseEvent): void => {
+      if (!(event.target instanceof Node)) return
+      if (panelRef.current?.contains(event.target) === true) return
+      if (buttonRef.current?.contains(event.target) === true) return
+      setOpen(false)
+    }
+    const onKeyDown = (event: KeyboardEvent): void => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    // A fixed-position panel would detach from its trigger on scroll/resize.
+    const close = (): void => { setOpen(false) }
+    document.addEventListener('mousedown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    window.addEventListener('resize', close)
+    window.addEventListener('scroll', close, true)
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('resize', close)
+      window.removeEventListener('scroll', close, true)
+    }
+  }, [open])
+
+  /**
+   * Open the panel under the trigger, or close it. The position is measured
+   * against the viewport because the portal is fixed-positioned; the height
+   * is capped so a short viewport still shows the whole panel.
+   */
+  const togglePanel = (): void => {
+    if (open) {
+      setOpen(false)
+      return
+    }
+    const trigger = buttonRef.current
+    if (trigger !== null) {
+      const rect = trigger.getBoundingClientRect()
+      const top = Math.round(rect.bottom + 6)
+      setPlacement({
+        top,
+        right: Math.max(8, Math.round(window.innerWidth - rect.right)),
+        maxHeight: Math.max(160, Math.round(window.innerHeight - top - 8)),
+      })
+    }
+    setOpen(true)
+  }
 
   const selectProject = async (value: string): Promise<void> => {
     setSelected(value)
@@ -247,10 +295,19 @@ export function TicktickAction(props: TicktickActionInjected): ReactElement {
     }, label)
 
   return h('div', { className: 'tkt-anchor' },
-    h('button', { className: 'tkt-button', type: 'button', title: t('open'), onClick: () => { setOpen(!open) } },
+    h('button', { ref: buttonRef, className: 'tkt-button', type: 'button', title: t('open'), onClick: togglePanel },
       h('span', null, '☑'),
       h('span', null, t('title'))),
-    open && h('div', { className: 'tkt-panel', ref: panelRef },
+    open && placement !== null && createPortal(h('div', {
+      className: 'tkt-panel',
+      ref: panelRef,
+      style: {
+        position: 'fixed',
+        top: `${placement.top}px`,
+        right: `${placement.right}px`,
+        maxHeight: `${placement.maxHeight}px`,
+      },
+    },
       h('div', { className: 'tkt-row', style: { gap: '6px' } },
         h('select', { className: 'tkt-select', value: selected, disabled: busy, onChange: (event: ChangeEvent<HTMLSelectElement>) => { void selectProject(event.target.value) } },
           h('option', { value: ALL }, t('allLists')),
@@ -351,6 +408,6 @@ export function TicktickAction(props: TicktickActionInjected): ReactElement {
         style: { minHeight: '14px', borderBottom: 'none' },
         onDragOver: (event: DragEvent<HTMLDivElement>) => { event.preventDefault() },
         onDrop: (event: DragEvent<HTMLDivElement>) => { event.preventDefault(); void dropAtEnd() },
-      })),
+      })), document.body),
   )
 }

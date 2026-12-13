@@ -9,8 +9,12 @@
 const TICKTICK_CSS = `
 .tkt-anchor { position: relative; }
 .tkt-button { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+/* Portal-mounted into <body>: the host's session header clips the title
+   cluster with overflow: clip, so the popup cannot live under .tkt-anchor.
+   Its viewport coordinates and height cap arrive inline from the trigger
+   rect; the values here are the fallback for a fixed-positioned panel. */
 .tkt-panel {
-  position: absolute; top: calc(100% + 6px); right: 0; z-index: 1000;
+  position: fixed; z-index: 1200;
   width: 320px; max-height: 70vh; overflow: auto;
   background: var(--ds-color-bg-elevated, #fff); color: var(--ds-color-text, #222);
   border: 1px solid var(--ds-color-border, #d0d0d0); border-radius: 8px;

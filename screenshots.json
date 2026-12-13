@@ -2,17 +2,31 @@
   {
     "path": "docs/assets/dsh-dida-hero-real.png",
     "kind": "hero",
-    "alt": "Real screenshot of the DSH Web UI: the dsh-dida plugin installed and enabled under Installed plugins on the Plugins page",
-    "caption": "Real screenshot of the DSH Web UI: dsh-dida installed and enabled on the Plugins page (1440×900, dsh-v0.3.0-rc.1, captured 2026-12-13).",
+    "alt": "Real screenshot of the DSH Web UI: the dsh-dida TickTick task panel open over a real session header",
+    "caption": "Real screenshot of the DSH Web UI: the dsh-dida TickTick task panel open in a real session (1440×900, dsh-v0.3.0-rc.1, captured 2026-12-13).",
     "real": true,
     "illustrative": false,
     "capturedAt": "2026-12-13",
     "dshVersion": "dsh-v0.3.0-rc.1",
     "viewport": "1440x900",
-    "sha256": "067fab6c89d43bafd9808e084019013e62267940dcd6fb5fbe38c303df8813ce",
-    "command": "DSH_HOME=<isolated profile> dsh plugin --profile web add <repo> && DSH_HOME=<isolated profile> dsh web --no-open --port 3121",
-    "selector": "[data-plugin-package=\"dsh-dida\"]",
-    "notes": "The session-header task panel mounts on this host line (button.tkt-button is rendered in the session header) but the dsh-v0.3.0-rc.1 header clips the popup (overflow: clip on the title cluster), and the Plugins Configure page throws 'form?.getSnapshot is not a function' against the 0.3.0 host form API. The hero therefore shows the reproducible Plugins-page surface; capture.json records the evidence for both blocked surfaces."
+    "sha256": "9ed92ea1c64f04cabddee1c423db86b0c23fa01e720dbeccfa68fc9e385bb713",
+    "command": "DSH_HOME=<isolated profile> dsh plugin --profile web add <repo> && DSH_HOME=<isolated profile> dsh web --no-open --port 3124",
+    "selector": "div.tkt-panel",
+    "notes": "The session header renders button.tkt-button; clicking it mounts div.tkt-panel as a direct child of <body> with position: fixed, so the host title cluster's overflow: clip no longer crops it (the 0.2.10 hero recorded that clipping as a blocked surface). The panel shows the configured-endpoint state with no token stored in the capture profile; capture.json records the assertion details."
+  },
+  {
+    "path": "docs/assets/dsh-dida-config-real.png",
+    "kind": "detail",
+    "alt": "Real screenshot of the DSH Web UI: the Dida configuration page on the Plugins page with its token, token-file, endpoint, and protected-id fields",
+    "caption": "Real screenshot of the DSH Web UI: the Dida configuration page (Plugins → Dida → Configure) rendering its five form controls (1440×900, dsh-v0.3.0-rc.1, captured 2026-12-13).",
+    "real": true,
+    "illustrative": false,
+    "capturedAt": "2026-12-13",
+    "dshVersion": "dsh-v0.3.0-rc.1",
+    "viewport": "1440x900",
+    "command": "DSH_HOME=<isolated profile> dsh plugin --profile web add <repo> && DSH_HOME=<isolated profile> dsh web --no-open --port 3124",
+    "selector": "[data-plugin-row-detail=\"dsh-dida#ticktick\"]",
+    "notes": "The 0.2.10 hero could not open this page: the 0.3.0 page owner supplies a { state, mutate } ConfigPageForm, while the shipped client bundle called the older getSnapshot/subscribe face and rendered an empty [data-slot-error=\"plugins.row.config\"]. The fixed card renders the secret token, token file, endpoint preset/URL, and protected ids without a slot error; capture.json records the assertion details."
   },
   {
     "path": "docs/assets/dsh-dida-demo.gif",
@@ -26,7 +40,7 @@
     "path": "docs/assets/dsh-dida-hero-zh-light.webp",
     "kind": "hero",
     "alt": "Archived synthetic dsh-dida banner (zh, light)",
-    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
+    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshots instead.",
     "real": false,
     "illustrative": true,
     "retired": true
@@ -35,7 +49,7 @@
     "path": "docs/assets/dsh-dida-hero-zh-dark.webp",
     "kind": "hero",
     "alt": "Archived synthetic dsh-dida banner (zh, dark)",
-    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
+    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshots instead.",
     "real": false,
     "illustrative": true,
     "retired": true
@@ -44,7 +58,7 @@
     "path": "docs/assets/dsh-dida-hero-en-light.webp",
     "kind": "hero",
     "alt": "Archived synthetic dsh-dida banner (en, light)",
-    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
+    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshots instead.",
     "real": false,
     "illustrative": true,
     "retired": true
@@ -53,7 +67,7 @@
     "path": "docs/assets/dsh-dida-hero-en-dark.webp",
     "kind": "hero",
     "alt": "Archived synthetic dsh-dida banner (en, dark)",
-    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
+    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshots instead.",
     "real": false,
     "illustrative": true,
     "retired": true

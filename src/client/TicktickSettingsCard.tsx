@@ -17,9 +17,11 @@
 
 import { createElement as h, useEffect, useState } from 'react'
 import type { ChangeEvent } from 'react'
-import type { TicktickForm, TicktickSecretView } from './config-form.ts'
-import { en, type TicktickLocaleKey } from './locales.ts'
 import type { TicktickProbeResult } from '../wire.ts'
+import {
+  formSnapshot, formSubscribe, type TicktickForm, type TicktickSecretView,
+} from './config-form.ts'
+import { en, type TicktickLocaleKey } from './locales.ts'
 
 /** Translator face (bound to this plugin's locale namespace by the renderer). */
 export type TicktickSettingsTranslator = (key: TicktickLocaleKey) => string
@@ -27,6 +29,15 @@ export type TicktickSettingsTranslator = (key: TicktickLocaleKey) => string
 /** Props the configuration slot injects: this plugin's own face. */
 export interface TicktickSettingsCardInjected {
   probe: () => Promise<TicktickProbeResult>
+  /**
+   * Whether the `role('secret')` token slot currently holds a value. The
+   * 0.3.0 page form hands over a plain snapshot without the host's redaction
+   * ledger, so the entry asks the Host's own status read instead (the token is
+   * resolvable from the settings document, `DIDA365_TOKEN`, or the token file
+   * — exactly what the panel's status dot reports). Older host lines publish
+   * `secrets` on the form snapshot, which wins when present.
+   */
+  tokenConfigured?: () => Promise<boolean>
   t?: TicktickSettingsTranslator
 }
 
@@ -65,12 +76,28 @@ function tokenConfigured(secrets: readonly TicktickSecretView[]): boolean {
 }
 
 /**
+ * Whether the stored token is configured, whichever host line supplies the
+ * bit: the form snapshot's redaction ledger (older lines) or the injected
+ * describe-mirror probe (0.3.0).
+ * @param snapshot - accepted form snapshot, when a form was supplied.
+ * @param injected - the entry's describe-mirror probe, when wired.
+ * @returns whether the token slot holds a value.
+ */
+function storedToken(
+  snapshot: { secrets?: readonly TicktickSecretView[] } | undefined,
+  hostStored: boolean,
+): boolean {
+  if (snapshot?.secrets !== undefined) return tokenConfigured(snapshot.secrets)
+  return hostStored
+}
+
+/**
  * The plugin configuration page: token (secret), token file, endpoint, and
  * protected ids, staged locally and written as one atomic mutation on Save.
  * @param props - the page owner's form, the probe, and the view.
  */
 export function TicktickSettingsCard(props: TicktickSettingsCardProps): React.ReactElement {
-  const { probe, view, form } = props
+  const { probe, tokenConfigured: tokenProbe, view, form } = props
   const t: TicktickSettingsTranslator = props.t ?? (key => en[key])
   const [staged, setStaged] = useState<FormState>({ token: '', tokenFile: '', mcpUrl: '', protectedTaskIds: '' })
   const [saved, setSaved] = useState(false)
@@ -78,8 +105,20 @@ export function TicktickSettingsCard(props: TicktickSettingsCardProps): React.Re
   const [error, setError] = useState<string | null>(null)
   const [probeResult, setProbeResult] = useState<TicktickProbeResult | null>(null)
   const [probing, setProbing] = useState(false)
+  const [hostStored, setHostStored] = useState(false)
 
-  const snapshot = form?.getSnapshot()
+  const snapshot = form === undefined ? undefined : formSnapshot(form)
+  const configured = storedToken(snapshot, hostStored)
+
+  // The 0.3.0 page snapshot carries no secret ledger, so ask the Host whether
+  // the token is resolvable. The injected face is identity-stable, and the
+  // effect only runs while the snapshot has no ledger of its own.
+  useEffect(() => {
+    if (snapshot?.secrets !== undefined || tokenProbe === undefined) return undefined
+    let alive = true
+    void tokenProbe().then((value) => { if (alive) setHostStored(value) }, () => {})
+    return () => { alive = false }
+  }, [snapshot?.secrets, tokenProbe])
 
   // Re-seed the staged fields from every accepted Host value, leaving the
   // secret input alone: the Host never returns it, so clearing the box the
@@ -87,20 +126,24 @@ export function TicktickSettingsCard(props: TicktickSettingsCardProps): React.Re
   useEffect(() => {
     if (form === undefined) return undefined
     const sync = (): void => {
-      const next = form.getSnapshot().value
-      setStaged(current => ({
-        token: current.token,
-        tokenFile: typeof next?.tokenFile === 'string' ? next.tokenFile : '',
-        mcpUrl: typeof next?.mcpUrl === 'string' ? next.mcpUrl : '',
-        protectedTaskIds: Array.isArray(next?.protectedTaskIds) ? next.protectedTaskIds.join(', ') : '',
-      }))
+      const next = formSnapshot(form).value
+      const tokenFile = typeof next?.tokenFile === 'string' ? next.tokenFile : ''
+      const mcpUrl = typeof next?.mcpUrl === 'string' ? next.mcpUrl : ''
+      const protectedTaskIds = Array.isArray(next?.protectedTaskIds) ? next.protectedTaskIds.join(', ') : ''
+      // The 0.3.0 page owner hands over a fresh `{ state, mutate }` wrapper on
+      // every render; returning the current state unchanged when the accepted
+      // values did not move keeps that re-run from scheduling a render loop.
+      setStaged(current => current.tokenFile === tokenFile
+        && current.mcpUrl === mcpUrl
+        && current.protectedTaskIds === protectedTaskIds
+        ? current
+        : { token: current.token, tokenFile, mcpUrl, protectedTaskIds })
     }
     sync()
-    return form.subscribe(sync)
+    return formSubscribe(form, sync)
   }, [form])
 
   if (view === 'summary') {
-    const configured = tokenConfigured(snapshot?.secrets ?? [])
     return h('span', { style: { fontSize: '12px', color: configured ? '#2e7d32' : '#888' } },
       configured ? t('settingsSummaryConfigured') : t('settingsSummaryUnconfigured'))
   }
@@ -213,7 +256,7 @@ export function TicktickSettingsCard(props: TicktickSettingsCardProps): React.Re
 
   return h('div', { style: { padding: '10px 0' } },
     h('div', { style: { fontSize: '14px', fontWeight: 600, marginBottom: '8px' } }, t('settingsName')),
-    field('token', tokenConfigured(snapshot?.secrets ?? []) ? t('settingsTokenStored') : t('settingsToken'), t('settingsTokenHint'), 'password'),
+    field('token', configured ? t('settingsTokenStored') : t('settingsToken'), t('settingsTokenHint'), 'password'),
     field('tokenFile', t('settingsTokenFile'), t('settingsTokenFileHint')),
     endpointField,
     field('protectedTaskIds', t('settingsProtected'), t('settingsProtectedHint')),

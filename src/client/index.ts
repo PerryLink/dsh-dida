@@ -29,12 +29,15 @@ import { TicktickSettingsCard, type TicktickSettingsCardInjected } from './Tickt
 import { en, zh, type TicktickLocaleKey } from './locales.ts'
 import { installPanelStyles } from './styles.ts'
 import { TICKTICK_REMOTE } from './remote.ts'
-import type { TicktickForm } from './config-form.ts'
+import type { TicktickFormController } from './config-form.ts'
 import { TICKTICK_ROW_CONFIG_KEY, TICKTICK_SETTINGS_NS } from '../wire.ts'
 
 export type { TicktickApi } from './api.ts'
 export type { TicktickLocaleKey } from './locales.ts'
-export type { TicktickForm, TicktickFormSnapshot, TicktickPathOp, TicktickSecretView } from './config-form.ts'
+export type {
+  TicktickForm, TicktickFormController, TicktickFormSnapshot, TicktickLegacyForm,
+  TicktickPageForm, TicktickPathOp, TicktickSecretView,
+} from './config-form.ts'
 
 declare module '@deepseek-ai/dsh-client-ui-slots' {
   interface LocaleNamespaceMap {
@@ -59,12 +62,12 @@ export const inject = ['slots', 'locale', 'remote', 'configForms']
 
 /** The settings-form provider, structurally typed. */
 interface TicktickConfigForms {
-  /** @param entryId - the profile entry id whose values and writes are wanted. */
-  get<T>(entryId: string): TicktickForm & {
-    set(field: string, value: unknown): Promise<boolean>
-    unset(field: string): Promise<boolean>
-    getSnapshot(): { value: T | undefined, secrets?: readonly { path: string[], set: boolean }[] }
-  }
+  /**
+   * @param entryId - the profile entry id whose values and writes are wanted.
+   * @returns the entry's live form (snapshot/subscribe plus field helpers on
+   * every host line this bundle supports).
+   */
+  get(entryId: string): TicktickFormController
 }
 
 /**
@@ -107,7 +110,8 @@ export async function apply(ctx: ClientContext): Promise<void> {
   ctx.inject(['remote.ticktick'], (scope) => {
     const slots = scope.get('slots') as unknown as TicktickSlots
     // The profile entry id IS the form namespace: one form per Loader entry.
-    const form = (scope.get('configForms') as unknown as TicktickConfigForms).get(TICKTICK_SETTINGS_NS)
+    const configForms = scope.get('configForms') as unknown as TicktickConfigForms
+    const form = configForms.get(TICKTICK_SETTINGS_NS)
 
     slots.inject('conversation.session.header.actions', () => slots.register({
       name: 'conversation.session.header.actions',
@@ -133,6 +137,12 @@ export async function apply(ctx: ClientContext): Promise<void> {
           const result = await scope.remote.ticktick.probe()
           if (!result.ok) throw new Error(`ticktick.probe failed: ${result.error.code}: ${result.error.message}`)
           return result.value
+        },
+        // The 0.3.0 page form has no secret ledger; the Host's status read is
+        // the authoritative "is a token resolvable" answer.
+        tokenConfigured: async () => {
+          const result = await scope.remote.ticktick.status()
+          return result.ok && result.value.configured
         },
       }),
     }, TicktickSettingsCard))
