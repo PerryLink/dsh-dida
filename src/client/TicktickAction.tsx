@@ -102,15 +102,18 @@ export function TicktickAction(props: TicktickActionInjected): ReactElement {
     }
   }
 
-  const load = async (): Promise<void> => {
+  const load = async (overrides: { selected?: string; viewMode?: ViewMode; searchQuery?: string } = {}): Promise<void> => {
     setBusy(true)
     setError(null)
     try {
-      const projectId = selected === ALL ? undefined : selected
+      const effectiveSelected = overrides.selected ?? selected
+      const effectiveViewMode = overrides.viewMode ?? viewMode
+      const effectiveSearchQuery = overrides.searchQuery ?? searchQuery
+      const projectId = effectiveSelected === ALL ? undefined : effectiveSelected
       let taskResult
-      if (searching) {
-        taskResult = await api.search(searchQuery.trim())
-      } else if (viewMode === 'completed') {
+      if (effectiveSearchQuery.trim() !== '') {
+        taskResult = await api.search(effectiveSearchQuery.trim())
+      } else if (effectiveViewMode === 'completed') {
         taskResult = await api.completed(projectId, 30)
       } else {
         taskResult = await api.tasks(projectId)
@@ -191,19 +194,19 @@ export function TicktickAction(props: TicktickActionInjected): ReactElement {
 
   const selectProject = async (value: string): Promise<void> => {
     setSelected(value)
-    await load()
+    await load({ selected: value })
   }
 
   const switchView = async (mode: ViewMode): Promise<void> => {
     setViewMode(mode)
     setSearchQuery('')
-    await load()
+    await load({ viewMode: mode, searchQuery: '' })
   }
 
   const runSearch = async (query: string): Promise<void> => {
     setSearchQuery(query)
     if (query.trim() === '') {
-      await load()
+      await load({ searchQuery: '' })
       return
     }
     setBusy(true)

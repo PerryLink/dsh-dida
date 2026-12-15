@@ -97,6 +97,13 @@ export function resolveToken(config: Config | undefined, resolved: ResolvedConfi
  */
 export async function apply(ctx: Context, config: Config | undefined): Promise<void> {
   const resolved = resolveConfig(config)
+  const currentProtectedTaskIds = (): readonly string[] => {
+    const raw = live<readonly string[]>(
+      config?.protectedTaskIds as unknown as Volatile<readonly string[]> | readonly string[] | undefined,
+      resolved.protectedTaskIds,
+    )
+    return (Array.isArray(raw) ? raw : []).filter((id): id is string => typeof id === 'string' && id !== '')
+  }
 
   // Let this plugin's Config appear as its own page on the Plugins page
   // (the browser half registers into `plugins.row.config`). Required — a
@@ -109,9 +116,9 @@ export async function apply(ctx: Context, config: Config | undefined): Promise<v
     // Lazy on purpose: the closure keeps the references, not a snapshot, so a
     // settings-card edit is picked up by the next request without a remount.
     getToken: () => resolveToken(config, resolved),
-    mcpUrl: resolved.mcpUrl,
+    get mcpUrl() { return live(config?.mcpUrl, resolved.mcpUrl) },
     toolCallTimeoutMs: resolved.toolCallTimeoutMs,
-    protectedTaskIds: resolved.protectedTaskIds,
+    get protectedTaskIds() { return currentProtectedTaskIds() },
     pins: resolved.tools,
   }
 

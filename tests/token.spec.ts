@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 import { Config, resolveConfig, type Config as TicktickConfig } from '../src/config.ts'
-import { resolveToken } from '../src/index.ts'
+import { apply, resolveToken } from '../src/index.ts'
 
 const resolved = resolveConfig(undefined)
 
@@ -64,5 +64,39 @@ describe('resolveToken', () => {
     vi.stubEnv('DIDA365_TOKEN', '')
     const bare = { token: 'dp_bare', tokenFile: '', mcpUrl: 'https://mcp.dida365.com', toolCallTimeoutMs: 30_000, protectedTaskIds: [] }
     expect(resolveToken(bare as unknown as TicktickConfig, resolved)).toBe('dp_bare')
+  })
+})
+
+describe('apply live config readers', () => {
+  it('reads mcpUrl and protectedTaskIds from their Volatile references on each access', async () => {
+    let currentUrl = 'https://one.example'
+    let currentIds = ['t1']
+    let serviceConfig: Record<string, unknown> | undefined
+    const ctx = {
+      inject() {},
+      effect(fn: () => unknown) { fn(); return () => {} },
+      plugin(_service: unknown, config: Record<string, unknown>) { serviceConfig = config; return new Promise(() => {}) },
+      tools: { register() { return () => {} } },
+      systemPrompt: { section() { return () => {} } },
+      get() { return undefined },
+      logger: { info() {}, warn() {}, error() {}, debug() {} },
+      fiber: {},
+    }
+    const config = {
+      token: { get: () => '' },
+      tokenFile: { get: () => '' },
+      mcpUrl: { get: () => currentUrl },
+      toolCallTimeoutMs: 30_000,
+      protectedTaskIds: { get: () => currentIds },
+      tools: {},
+    }
+    await apply(ctx as never, config as never)
+    expect(serviceConfig).toBeDefined()
+    expect(serviceConfig?.mcpUrl).toBe('https://one.example')
+    expect(serviceConfig?.protectedTaskIds).toEqual(['t1'])
+    currentUrl = 'https://two.example'
+    currentIds = ['t1', 't2']
+    expect(serviceConfig?.mcpUrl).toBe('https://two.example')
+    expect(serviceConfig?.protectedTaskIds).toEqual(['t1', 't2'])
   })
 })

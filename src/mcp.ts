@@ -46,10 +46,18 @@ interface McpRequest {
  */
 export function parseMcpMessage(body: string): unknown | undefined {
   if (body.trim() === '') return undefined
-  const dataLines = body.split(/\r?\n/).filter(line => line.startsWith('data:'))
-  if (dataLines.length > 0) {
-    const last = dataLines[dataLines.length - 1]!.slice(5).trim()
-    return JSON.parse(last) as unknown
+  let current: string[] = []
+  let last: string[] | null = null
+  for (const line of body.split(/\r?\n/)) {
+    if (line === '') {
+      if (current.length > 0) { last = current; current = [] }
+      continue
+    }
+    if (line.startsWith('data:')) current.push(line.slice(5).replace(/^ /, ''))
+  }
+  if (current.length > 0) last = current
+  if (last !== null) {
+    return JSON.parse(last.join('\n')) as unknown
   }
   return JSON.parse(body) as unknown
 }

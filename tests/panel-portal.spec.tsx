@@ -102,4 +102,26 @@ describe('TicktickAction panel portal', () => {
     fireEvent.mouseDown(panel)
     expect(document.querySelector('.tkt-panel')).not.toBeNull()
   })
+
+  it('loads the newly selected project immediately after the select changes', async () => {
+    const taskCalls: Array<string | undefined> = []
+    const api: TicktickApi = {
+      ...fakeApi(),
+      projects: async () => ({ projects: [{ id: 'p1', name: 'Project One' }] }),
+      tasks: async (projectId?: string) => {
+        taskCalls.push(projectId)
+        return { tasks: [], warnings: [] }
+      },
+    }
+    const { container } = render(h(TicktickAction, { api, setToken: async () => {} }))
+    fireEvent.click(container.querySelector('button.tkt-button') as HTMLButtonElement)
+    const select = await waitFor(() => {
+      const found = document.querySelector<HTMLSelectElement>('select.tkt-select')
+      expect(found).not.toBeNull()
+      expect(found?.querySelectorAll('option').length).toBe(2)
+      return found as HTMLSelectElement
+    })
+    fireEvent.change(select, { target: { value: 'p1' } })
+    await waitFor(() => { expect(taskCalls).toContain('p1') })
+  })
 })

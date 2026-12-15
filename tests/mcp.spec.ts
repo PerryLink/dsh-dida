@@ -15,6 +15,10 @@ describe('parseMcpMessage', () => {
     expect(parseMcpMessage('{"a":1}')).toEqual({ a: 1 })
   })
 
+  it('joins multi-line data fields within the last SSE event', () => {
+    expect(parseMcpMessage('event: message\ndata: {"a":\ndata: 1}\n\ndata: {"b":\ndata: 2}\n')).toEqual({ b: 2 })
+  })
+
   it('returns undefined for an empty body', () => {
     expect(parseMcpMessage('  \n')).toBeUndefined()
   })
