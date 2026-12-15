@@ -39,6 +39,7 @@ Needs: Pillow and the Windows fonts msyh.ttc / msyhbd.ttc / consola.ttf.
 
 from __future__ import annotations
 
+import json
 import math
 import os
 import sys
@@ -48,6 +49,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "assets")
+with open(os.path.join(ROOT, "package.json"), encoding="utf-8") as _fh:
+    PACKAGE_VERSION = json.load(_fh)["version"]
 NAME = "dsh-dida"
 
 FONT_DIR = r"C:\Windows\Fonts"
@@ -538,7 +541,7 @@ def flow_svg(theme: str) -> str:
 
     # header ----------------------------------------------------------------
     add(t(48, 54, "dsh-dida · one guarded wire", 22, c["text"], weight=700))
-    add(t(1052, 54, "v0.2.3 · Apache-2.0", 13, c["faint"], anchor="end", mono=True))
+    add(t(1052, 54, f"v{PACKAGE_VERSION} · Apache-2.0", 13, c["faint"], anchor="end", mono=True))
     add(t(48, 82, "three surfaces → one Remote namespace → one MCP wire; the "
                   "token is re-read per request, a 401 drops the client",
           13, c["sub"]))
