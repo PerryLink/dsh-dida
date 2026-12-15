@@ -12,7 +12,7 @@
 </defs>
 <rect width="1100" height="660" fill="url(#bg)"/>
 <text x="48" y="54" font-size="22" fill="#1b2233" font-family="'Microsoft YaHei','Segoe UI',sans-serif" font-weight="700">dsh-dida · one guarded wire</text>
-<text x="1052" y="54" font-size="13" fill="#8a93a8" font-family="'Consolas','Cascadia Mono',monospace" text-anchor="end">v0.2.12 · Apache-2.0</text>
+<text x="1052" y="54" font-size="13" fill="#8a93a8" font-family="'Consolas','Cascadia Mono',monospace" text-anchor="end">v0.2.13 · Apache-2.0</text>
 <text x="48" y="82" font-size="13" fill="#5a6275" font-family="'Microsoft YaHei','Segoe UI',sans-serif">three surfaces → one Remote namespace → one MCP wire; the token is re-read per request, a 401 drops the client</text>
 <text x="48" y="116" font-size="12" fill="#8a93a8" font-family="'Consolas','Cascadia Mono',monospace" font-weight="700" letter-spacing="1.5">SURFACES</text>
 <rect x="48" y="126" width="248" height="82" rx="18" fill="#ffffff" stroke="#d6dded" stroke-width="1" filter="url(#soft)"/>

@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased]
+
+## [0.2.13] - 2026-12-15
+
+### Fixed
+
+- Docs/assets: refreshed the flow-v5 diagram version for 0.2.13.
+- Docs: verified-host row in all five READMEs points to `dsh-v0.3.0-rc.1` (2026-12-12); host pin and checkout aligned to `0.3.0-rc.1`.
+- Security, correctness, documentation, and DSH 0.3.x compatibility fixes from the 2026-12-14 audit; peer dependencies and docs aligned to the 0.3 line.
+
 ## [0.2.12] - 2026-12-15
 
 ### Fixed
@@ -96,12 +106,6 @@ All notable changes to this project are documented in this file. The format is b
 
 - Correct the release date in the previous section, which was stamped with the literal string `undefined` by the release stamper. No content or behaviour change; the version is bumped only because npm will not republish an existing version.
 
-
-## [Unreleased]
-
-### Fixed
-
-- Docs: refresh the verified-host row in all five READMEs to `dsh-v0.3.0-rc.1` (2026-12-12) and update the stated host pin and checkout to `0.3.0-rc.1`. No code/API change.
 
 ## [0.2.9] - 2026-12-13
 
