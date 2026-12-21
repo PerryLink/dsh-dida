@@ -5,7 +5,7 @@
 # settings card or from $DSH_HOME/.ticktick-token at request time; writing
 # the file activates the bridge without a config change.
 - insert:
-    - id: ticktick
+    - id: perrylink-ticktick
       name: 'dsh-dida'
       config:
         # Path to a text file holding the Bearer token. Empty (default)

@@ -61,52 +61,6 @@
         "@deepseek-ai/dsh-client-ui-primitives"
       ]
     },
-    "dshWorkshop": {
-      "schema": "omdsh-workshop-package/v1",
-      "type": "plugin",
-      "integration": {
-        "protocol": "harness-profile",
-        "artifact": "cordis.patch.yml"
-      },
-      "install": {
-        "mode": "transactional",
-        "adapter": "profile-bundle",
-        "failurePolicy": "generation-rollback",
-        "touchesCurrentBeforeActivation": false
-      },
-      "lifecycle": {
-        "activation": "restart-plugin",
-        "dispose": "supported"
-      },
-      "permissions": [
-        "browser:local-storage",
-        "settings:read",
-        "settings:write",
-        "network:https://mcp.dida365.com"
-      ],
-      "compatibility": {
-        "dshVersions": [
-          "0.1.7-alpha.2",
-          "0.1.7-rc.1",
-          "0.1.7-rc.2",
-          "0.2.1-alpha.1",
-          "0.2.1-rc.2",
-          "0.2.3-alpha.4"
-        ]
-      },
-      "capability": {
-        "id": "ticktick-task-panel",
-        "kind": "ui",
-        "invocation": "open the ticktick panel from a session header",
-        "expected": "the task list renders and quick add/complete/delete operations reach the configured TickTick endpoint"
-      },
-      "evidence": {
-        "install": null,
-        "failureIsolation": null,
-        "hotReload": null,
-        "remove": null
-      }
-    },
     "capabilities": [
       "network:egress",
       "tools:register"
@@ -176,8 +130,8 @@
     "widget"
   ],
   "engines": {
-    "node": "^22.19.0 || >=24.0.0",
-    "dsh": ">=0.2.1-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0"
+    "node": ">=24.9.0 <25",
+    "dsh": ">=0.3.0-rc.4 <0.4.0-0"
   },
   "packageManager": "pnpm@11.7.0",
   "peerDependencies": {
@@ -225,7 +179,7 @@
     "@deepseek-ai/cosmokit": "1.10.1",
     "@deepseek-ai/schemastery": "3.20.1",
     "@testing-library/react": "^16.3.0",
-    "@types/node": "^22.20.5",
+    "@types/node": "^24.0.0",
     "@types/react": "~19.3",
     "@types/react-dom": "~19.3",
     "jsdom": "^30.1.3",
