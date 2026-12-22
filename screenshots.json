@@ -27,58 +27,5 @@
     "command": "DSH_HOME=<isolated profile> dsh plugin --profile web add <repo> && DSH_HOME=<isolated profile> dsh web --no-open --port 3124",
     "selector": "[data-plugin-row-detail=\"dsh-dida#ticktick\"]",
     "notes": "The 0.2.10 hero could not open this page: the 0.3.0 page owner supplies a { state, mutate } ConfigPageForm, while the shipped client bundle called the older getSnapshot/subscribe face and rendered an empty [data-slot-error=\"plugins.row.config\"]. The fixed card renders the secret token, token file, endpoint preset/URL, and protected ids without a slot error; capture.json records the assertion details."
-  },
-  {
-    "path": "docs/assets/dsh-dida-demo.gif",
-    "kind": "demo",
-    "alt": "Animated dsh-dida terminal session",
-    "caption": "Illustrative mockup: The same run, assembled line by line.",
-    "real": false,
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-dida-hero-zh-light.webp",
-    "kind": "hero",
-    "alt": "Archived synthetic dsh-dida banner (zh, light)",
-    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshots instead.",
-    "real": false,
-    "illustrative": true,
-    "retired": true
-  },
-  {
-    "path": "docs/assets/dsh-dida-hero-zh-dark.webp",
-    "kind": "hero",
-    "alt": "Archived synthetic dsh-dida banner (zh, dark)",
-    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshots instead.",
-    "real": false,
-    "illustrative": true,
-    "retired": true
-  },
-  {
-    "path": "docs/assets/dsh-dida-hero-en-light.webp",
-    "kind": "hero",
-    "alt": "Archived synthetic dsh-dida banner (en, light)",
-    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshots instead.",
-    "real": false,
-    "illustrative": true,
-    "retired": true
-  },
-  {
-    "path": "docs/assets/dsh-dida-hero-en-dark.webp",
-    "kind": "hero",
-    "alt": "Archived synthetic dsh-dida banner (en, dark)",
-    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshots instead.",
-    "real": false,
-    "illustrative": true,
-    "retired": true
-  },
-  {
-    "path": "docs/assets/dsh-ticktick-hero.png",
-    "kind": "hero",
-    "alt": "Archived synthetic dsh-ticktick hero",
-    "caption": "Superseded synthetic hero from before the rename, kept for history.",
-    "real": false,
-    "illustrative": true,
-    "retired": true
   }
 ]

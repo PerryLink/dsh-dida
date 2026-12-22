@@ -42,6 +42,7 @@
     "README-es.md",
     "README-pt.md",
     "README-hi.md",
+    "docs/*.md",
     "docs/assets/*",
     "LICENSE",
     "icon.svg",
@@ -117,15 +118,12 @@
     }
   },
   "keywords": [
-    "dsh",
     "dsh-plugin",
     "deepseek-harness",
-    "deepseek",
     "cordis",
     "ticktick",
     "dida365",
     "todo",
-    "task",
     "mcp",
     "widget"
   ],
