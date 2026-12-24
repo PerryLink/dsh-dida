@@ -103,11 +103,11 @@ export async function apply(ctx: ClientContext): Promise<void> {
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-ticktick: dictionaries')
   ctx.effect(() => installPanelStyles(), 'dsh-ticktick: stylesheet')
 
-  // $mount registers the 'remote.ticktick' namespace service and owns its
+  // $mount registers the 'remote:ticktick' namespace service and owns its
   // removal for this fiber's lifetime.
   await ctx.remote.$mount(TICKTICK_REMOTE)
 
-  ctx.inject(['remote.ticktick'], (scope) => {
+  ctx.inject(['remote:ticktick'], (scope) => {
     const slots = scope.get('slots') as unknown as TicktickSlots
     // The profile entry id IS the form namespace: one form per Loader entry.
     const configForms = scope.get('configForms') as unknown as TicktickConfigForms
