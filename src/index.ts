@@ -74,7 +74,26 @@ function live<T>(value: Volatile<T> | T | undefined, fallback: T): T {
  * @param resolved - composition values captured at load.
  * @returns the token, or `null` when unconfigured.
  */
-export function resolveToken(config: Config | undefined, resolved: ResolvedConfig): string | null {
+function readCredentialStoreToken(ctx: Context | undefined): string | null {
+  if (!ctx) return null
+  try {
+    const creds = (ctx as unknown as {
+      get?: (name: string) => unknown
+      credentials?: { getRecord?: (id: string) => { token?: unknown } | undefined; get?: (id: string) => unknown }
+    }).get?.('credentials') as { getRecord?: (id: string) => { token?: unknown } | undefined; get?: (id: string) => unknown } | undefined
+    const record = creds?.getRecord?.('dsh-dida') ?? creds?.getRecord?.('dsh-ticktick')
+    if (typeof record?.token === 'string' && record.token.trim() !== '') return record.token.trim()
+    const direct = creds?.get?.('dsh-dida:token')
+    if (typeof direct === 'string' && direct.trim() !== '') return direct.trim()
+  } catch {
+    // Optional DSH 0.4.0 credentials seam; fall back cleanly.
+  }
+  return null
+}
+
+export function resolveToken(config: Config | undefined, resolved: ResolvedConfig, ctx?: Context): string | null {
+  const credToken = readCredentialStoreToken(ctx)
+  if (credToken !== null) return credToken
   const settingsToken = live(config?.token, '')
   if (settingsToken !== '') return settingsToken
   const env = process.env.DIDA365_TOKEN
@@ -115,7 +134,7 @@ export async function apply(ctx: Context, config: Config | undefined): Promise<v
   const serviceConfig: TicktickServiceConfig = {
     // Lazy on purpose: the closure keeps the references, not a snapshot, so a
     // settings-card edit is picked up by the next request without a remount.
-    getToken: () => resolveToken(config, resolved),
+    getToken: () => resolveToken(config, resolved, ctx),
     get mcpUrl() { return live(config?.mcpUrl, resolved.mcpUrl) },
     toolCallTimeoutMs: resolved.toolCallTimeoutMs,
     get protectedTaskIds() { return currentProtectedTaskIds() },
