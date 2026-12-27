@@ -20,6 +20,11 @@ dsh plugin --profile web add dsh-dida
 > npm 累计下载量：**3,554**（2026-11-02 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-11-02:2026-12-21/dsh-dida)；npm 官方口径，含 CI/镜像/爬虫）
 <!-- /automd:npm-downloads -->
 
+
+### 装完后第一句试试
+
+> 使用 dsh-dida 对当前工作区执行一次快速检查并输出结构化摘要。
+
 ## 简介
 
 `dsh-dida` 是面向 DeepSeek Harness 的滴答清单（TickTick / Dida365）任务桥插件。它在 Web 会话头部挂载交互式任务面板，在插件页提供即时生效的配置卡，并向模型暴露 11 个 `ticktick_*` 工具与类型化 `TicktickService`；所有读写直接经官方滴答 MCP 端点（`https://mcp.dida365.com`）与云端账号多端同步，插件本身不建本地任务库。
@@ -37,6 +42,11 @@ dsh plugin --profile web add dsh-dida
    - 环境变量 `DIDA365_TOKEN`
    - 令牌文件（默认 `$DSH_HOME/.ticktick-token`）
 3. 点击会话头部的 `ticktick` 按钮打开任务面板，或在对话中调用 `ticktick_lists` 验证连接。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -84,7 +94,7 @@ dsh plugin --profile web add dsh-dida
 ## 兼容性
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 客户端 `web` · 协议 `harness-profile` · 许可证 `Apache-2.0`
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 客户端 `web` · 协议 `harness-profile` · 许可证 `Apache-2.0`
 <!-- automd:compat -->
 
 ## 扩展与进阶
