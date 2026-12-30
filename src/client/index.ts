@@ -100,14 +100,19 @@ interface TicktickSlots {
  * @param ctx - client root context.
  */
 export async function apply(ctx: ClientContext): Promise<void> {
+  const parentFiber = (ctx as unknown as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+  if (parentFiber?.isDisposed || parentFiber?.signal?.aborted) return
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-ticktick: dictionaries')
   ctx.effect(() => installPanelStyles(), 'dsh-ticktick: stylesheet')
 
   // $mount registers the 'remote:ticktick' namespace service and owns its
   // removal for this fiber's lifetime.
   await ctx.remote.$mount(TICKTICK_REMOTE)
+  if (parentFiber?.isDisposed || parentFiber?.signal?.aborted) return
 
   ctx.inject(['remote:ticktick'], (scope) => {
+    const scopeFiber = (scope as unknown as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+    if (parentFiber?.isDisposed || parentFiber?.signal?.aborted || scopeFiber?.isDisposed || scopeFiber?.signal?.aborted) return
     const slots = scope.get('slots') as unknown as TicktickSlots
     // The profile entry id IS the form namespace: one form per Loader entry.
     const configForms = scope.get('configForms') as unknown as TicktickConfigForms

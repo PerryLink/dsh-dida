@@ -115,6 +115,8 @@ export function resolveToken(config: Config | undefined, resolved: ResolvedConfi
  * @param config - live loader config; defaults applied through {@link resolveConfig}.
  */
 export async function apply(ctx: Context, config: Config | undefined): Promise<void> {
+  const hostFiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal; task?: <T>(p: PromiseLike<T>) => PromiseLike<T> } }).fiber
+  if (hostFiber?.isDisposed || hostFiber?.signal?.aborted) return
   const resolved = resolveConfig(config)
   const currentProtectedTaskIds = (): readonly string[] => {
     const raw = live<readonly string[]>(
@@ -128,6 +130,8 @@ export async function apply(ctx: Context, config: Config | undefined): Promise<v
   // (the browser half registers into `plugins.row.config`). Required — a
   // Config whose live fields are never presented is invisible to the user.
   ctx.inject(['settings'], (scope) => {
+    const scopeFiber = (scope as unknown as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+    if (hostFiber?.isDisposed || hostFiber?.signal?.aborted || scopeFiber?.isDisposed || scopeFiber?.signal?.aborted) return
     scope.effect(() => scope.settings.configure({ auto: false }, ctx.fiber))
   })
 
@@ -150,13 +154,12 @@ export async function apply(ctx: Context, config: Config | undefined): Promise<v
   // disposed context, and the effect's disposer reverses the tools and the
   // mounted service (A02 unified form — no bare top-level await before
   // registrations).
-  const hostFiber = (ctx as { fiber?: { signal?: AbortSignal; task?: <T>(p: PromiseLike<T>) => PromiseLike<T> } }).fiber
   ctx.effect(() => {
     const fiber = ctx.plugin(TicktickService, serviceConfig)
     let alive = true
     const toolDisposers: (() => void)[] = []
     const mountTask = Promise.resolve(fiber).then(() => {
-      if (!alive || hostFiber?.signal?.aborted) return
+      if (!alive || hostFiber?.isDisposed || hostFiber?.signal?.aborted) return
       const mounted = ctx.get('ticktick') as TicktickService
       for (const tool of buildTicktickTools(mounted)) {
         toolDisposers.push(ctx.tools.register(tool))

@@ -75,6 +75,7 @@ export function buildTicktickTools(service: TicktickService): ReturnType<typeof 
           return [{ type: 'text', text: status.lastError === null ? `TickTick bridge: ${line}` : `TickTick bridge: ${line}; last error: ${status.lastError}` }]
         },
       },
+      isConcurrencySafe: () => true,
       async execute() {
         const status = service.status()
         return {
@@ -113,6 +114,7 @@ export function buildTicktickTools(service: TicktickService): ReturnType<typeof 
           return [{ type: 'text', text: projects.length === 0 ? 'no lists' : projects.map(p => `${p.name} (${p.id})`).join('\n') }]
         },
       },
+      isConcurrencySafe: () => true,
       async execute() {
         const result = await service.projects()
         return { projects: [...result.projects] }
@@ -140,6 +142,7 @@ export function buildTicktickTools(service: TicktickService): ReturnType<typeof 
           return [{ type: 'text', text: lines.join('\n') }]
         },
       },
+      isConcurrencySafe: () => true,
       async execute(args) {
         const result = await service.tasks(args.projectId)
         return { tasks: [...result.tasks], warnings: [...result.warnings] }
@@ -269,6 +272,7 @@ export function buildTicktickTools(service: TicktickService): ReturnType<typeof 
           return [{ type: 'text', text: lines.join('\n') }]
         },
       },
+      isConcurrencySafe: () => true,
       async execute(args) {
         const result = await service.completed(args.projectId, args.days)
         return { tasks: [...result.tasks], warnings: [...result.warnings] }
@@ -295,6 +299,7 @@ export function buildTicktickTools(service: TicktickService): ReturnType<typeof 
           return [{ type: 'text', text: lines.join('\n') }]
         },
       },
+      isConcurrencySafe: () => true,
       async execute(args) {
         const result = await service.search(args.query)
         return { tasks: [...result.tasks], warnings: [...result.warnings] }

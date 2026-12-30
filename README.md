@@ -23,7 +23,7 @@ dsh plugin --profile web add dsh-dida
 
 ### 装完后第一句试试
 
-> 使用 dsh-dida 对当前工作区执行一次快速检查并输出结构化摘要。
+> 调用 `ticktick_lists` 和 `ticktick_tasks` 查看我的滴答清单与本周待办，按截止日期整理一份优先级列表。
 
 ## 简介
 
@@ -94,8 +94,8 @@ dsh plugin --profile web add dsh-dida
 ## 兼容性
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · 客户端 `web` · 协议 `harness-profile` · 许可证 `Apache-2.0`
-<!-- automd:compat -->
+DSH `>=0.4.0-rc.1 <0.5.0-0`（兼容 `0.4.1-alpha.1` PTC 默认模式） · Node `^24.22.3 || >=26.13.1` · 客户端 `web` · 协议 `harness-profile` · 许可证 `Apache-2.0`
+<!-- /automd:compat -->
 
 ## 扩展与进阶
 
@@ -124,3 +124,4 @@ pnpm run check
 基于 [Apache-2.0](LICENSE) 许可证开源。
 
 <!-- automd:footer -->
+<!-- /automd:footer -->
