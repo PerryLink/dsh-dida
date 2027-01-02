@@ -1,15 +1,30 @@
 // README sync gate: every README must carry the same number of `## ` sections
-// as the English source, state the install command, and contain every
-// configuration-table key. Section headings may be translated; README-en.md is
-// the source of truth.
+// as the English source, state the install command, link all 11 canonical
+// READMEs in the language switcher, and contain every configuration-table key.
 import { readFileSync, existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
-const FILES = ['README-en.md', 'README.md', 'README-es.md', 'README-pt.md', 'README-hi.md']
+const FILES = [
+  'README-en.md',
+  'README.md',
+  'README-zh-TW.md',
+  'README-ja.md',
+  'README-ko.md',
+  'README-hi.md',
+  'README-es.md',
+  'README-pt.md',
+  'README-fr.md',
+  'README-de.md',
+  'README-ru.md',
+]
 const INSTALL_RE = /dsh plugin --profile \S+ add (?:@perrylink\/)?dsh-dida/
-const HEADER_CELLS = new Set(['Key', 'Flag', 'Option', 'Name', 'Setting', 'Field', '键', '配置键', '配置项', '参数', '选项', '字段', 'Clave', 'Chave', 'कुंजी'])
+const HEADER_CELLS = new Set([
+  'Key', 'Flag', 'Option', 'Name', 'Setting', 'Field',
+  '键', '配置键', '配置项', '参数', '选项', '字段',
+  '設定鍵', 'キー', '키', 'Clave', 'Chave', 'कुंजी', 'Clé', 'Schlüssel', 'Ключ',
+])
 
 const failures = []
 const read = (file) => {
@@ -23,8 +38,6 @@ const read = (file) => {
 
 const sectionCount = (text) => (text.match(/^## /gmu) ?? []).length
 
-// Configuration-table keys: every backtick-quoted token in the first cell of
-// each row under the "## Configuration" / "## 配置" section (until the next `## ` heading).
 const configKeysOf = (text) => {
   const lines = text.split(/\r?\n/u)
   const start = lines.findIndex(line => /^##\s+(?:Configuration|配置)\s*$/u.test(line))
@@ -62,6 +75,11 @@ for (let index = 0; index < FILES.length; index++) {
   }
   if (!INSTALL_RE.test(text)) {
     failures.push(`${file}: missing the install command`)
+  }
+  for (const target of FILES) {
+    if (!text.includes(`(${target})`)) {
+      failures.push(`${file}: missing language-switcher link to (${target})`)
+    }
   }
   for (const key of expectedKeys) {
     if (!text.includes(`\`${key}\``)) failures.push(`${file}: missing the config key \`${key}\``)
